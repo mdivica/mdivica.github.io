@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asistencia técnica y manuales | DIVICA</title>
+<meta name="description" content="Manuales de operación y mantenimiento de los equipos DIVICA, diagnóstico de fallas y contacto directo con soporte técnico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+/* Etiquetas de equipos cubiertos */
+.equipos-tag{display:flex;gap:9px;flex-wrap:wrap;margin-top:var(--s3)}
+.equipos-tag span{border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85);
+  font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border-radius:6px}
+
+/* Paso numerado */
+.paso{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);
+  margin-bottom:var(--s5);align-items:start}
+.paso__n{font-family:'Saira Stencil One',sans-serif;font-size:46px;
+  color:var(--accent);line-height:.8}
+.paso h2{font-size:clamp(26px,3.2vw,40px);margin-bottom:10px}
+.paso > div > p{color:var(--muted);max-width:60ch}
+@media(max-width:700px){.paso{grid-template-columns:1fr;gap:var(--s2)}
+  .paso__n{font-size:34px}}
+
+/* Bloque de WhatsApp urgente */
+.urg{background:var(--navy);color:#fff;border-radius:var(--r);padding:var(--s4);
+  margin-top:var(--s3);display:grid;grid-template-columns:1fr auto;
+  gap:var(--s3);align-items:center}
+@media(max-width:760px){.urg{grid-template-columns:1fr}}
+.urg h3{font-size:24px;color:#fff;margin-bottom:8px}
+.urg p{color:rgba(255,255,255,.75);font-size:15.5px;max-width:52ch}
+.vivo{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:#6EE7A8;margin-bottom:10px}
+.vivo i{width:8px;height:8px;border-radius:50%;background:#6EE7A8;
+  display:block;animation:lat 1.8s ease-in-out infinite}
+@keyframes lat{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Manuales */
+.mans{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-top:var(--s3)}
+@media(max-width:820px){.mans{grid-template-columns:1fr}}
+.man{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:var(--s3);display:grid;grid-template-columns:auto 1fr auto;
+  gap:var(--s3);align-items:center;transition:all var(--tr)}
+.man:hover{border-color:var(--accent);box-shadow:0 12px 30px rgba(27,47,78,.11);
+  transform:translateY(-2px)}
+.man__pdf{background:var(--accent-bg);color:#B8511A;font-family:'Saira Stencil One',sans-serif;
+  font-size:13px;padding:11px 10px;border-radius:8px;letter-spacing:.04em}
+.man h3{font-size:17px;line-height:1.15;margin-bottom:5px}
+.man p{color:var(--muted);font-size:13.5px}
+.man__ref{font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  color:var(--faint);text-transform:uppercase;margin-top:5px;display:block}
+.man__go{color:var(--accent);font-size:21px}
+
+/* Accesos finales */
+.accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s3)}
+@media(max-width:860px){.accesos{grid-template-columns:1fr}}
+.acc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:var(--s3);transition:all var(--tr)}
+.acc:hover{border-color:var(--navy);box-shadow:0 10px 26px rgba(27,47,78,.1)}
+.acc h3{font-size:19px;margin-bottom:6px}
+.acc p{color:var(--muted);font-size:14px}
+</style>
+<link rel="canonical" href="https://www.mdivica.com/asistencia-tecnica-divica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIVICA">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="Asistencia técnica y manuales | DIVICA">
+<meta property="og:description" content="Manuales de operación y mantenimiento de los equipos DIVICA, diagnóstico de fallas y contacto directo con soporte técnico.">
+<meta property="og:url" content="https://www.mdivica.com/asistencia-tecnica-divica/">
+<meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-blanco.jpg">
+<link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+</head>
+<body>
+
+<header class="ph">
+  <div class="ph__in">
+    <!-- Esta página NO está en el menú: se llega escaneando el QR
+         del panel de control del equipo. -->
+    <p class="miga">Acceso por código QR · Panel de control del equipo</p>
+    <span class="et">100% fabricación venezolana — Ejido, Mérida — desde 2005</span>
+    <h1>Soporte en campo. Cuando lo necesites.</h1>
+    <p>Manuales técnicos, diagnóstico de fallas y contacto directo con el equipo DIVICA — disponible 24/7 en Venezuela y operaciones internacionales.</p>
+    <div class="equipos-tag">
+      <span>MDV-DV2</span><span>Battioni Pagani FAN 420</span><span>JUROP RV360</span>
+      <span>JUROP RV520</span><span>ISUZU 4BD1</span>
+    </div>
+  </div>
+</header>
+
+<section class="sec marco">
+
+  <div class="paso rev">
+    <span class="paso__n">01</span>
+    <div>
+      <h2>¿Falla en campo?</h2>
+      <p>Describe el problema y recibe la solución directamente por WhatsApp. Atendido por el equipo técnico de DIVICA, no por bots genéricos.</p>
+      <div class="urg">
+        <div>
+          <span class="vivo"><i></i>En línea ahora · respuesta en minutos</span>
+          <h3>Hablar con el asistente técnico</h3>
+          <p>Ten a mano el modelo del equipo y, si puedes, una foto o video de la falla. Acelera el diagnóstico.</p>
+        </div>
+        <a class="btn btn--sol"
+           href="https://wa.me/584221776842?text=Hola%2C+necesito+asistencia+t%C3%A9cnica+para+mi+equipo+DIVICA+%28Tanque+Vacuum+MDV-DV%29."
+           target="_blank" rel="noopener">Abrir WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="paso rev">
+    <span class="paso__n">02</span>
+    <div>
+      <h2>Manuales y documentación técnica</h2>
+      <p>Descarga directa en PDF. Guárdalos en el teléfono del operador antes de salir a campo.</p>
+      <div class="mans" id="mans"></div>
+    </div>
+  </div>
+
+  <div class="paso rev">
+    <span class="paso__n">03</span>
+    <div>
+      <h2>Contacto directo</h2>
+      <p>Si necesitas una pieza, una visita en sitio o la ficha completa de un equipo.</p>
+      <div class="accesos">
+        <a class="acc" href="/productos-divica/"><h3>Ver todos los equipos →</h3><p>Fichas técnicas completas de cada línea.</p></a>
+        <a class="acc" href="/partes-componentes/"><h3>Partes y componentes →</h3><p>Repuestos originales con disponibilidad directa.</p></a>
+        <a class="acc" href="/contacto/"><h3>Contacto técnico →</h3><p>0414-945-1507 · 0414-461-4433 · ndiaz@mdivica.com · administracion@mdivica.com</p></a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script src="/assets/comun.js"></script>
+<script>
+/* Manuales vigentes, copiados del CRM (relacion/manuales, versión corta)
+   y alojados junto al sitio: no dependen de Squarespace. */
+const MANUALES=[
+ {t:'Operación y mantenimiento', s:'Vacuum MDV-DV2 · Battioni Pagani FAN 420 + ISUZU 4BD1',
+  r:'MAN-002 · Rev. 1 — Sep. 2026 · 10 págs · 1,6 MB', u:'/equipos/manuales/manual-vacuum-fan420.pdf'},
+ {t:'Operación y mantenimiento', s:'Vacuum MDV-DV2 · JUROP RV360 + ISUZU 4BD1',
+  r:'MAN-002 · Rev. 1 — Sep. 2026 · 10 págs · 1,5 MB', u:'/equipos/manuales/manual-vacuum-rv360.pdf'},
+ {t:'Operación y mantenimiento', s:'Vacuum MDV-DV2 · JUROP RV520 + ISUZU 4BD1',
+  r:'MAN-002 · Rev. 1 — Sep. 2026 · 10 págs · 1,5 MB', u:'/equipos/manuales/manual-vacuum-rv520.pdf'},
+ {t:'Calibración de válvulas de seguridad', s:'Sobrepresión 2" a 15 PSI · Vacío 1½" a −15 inHg',
+  r:'MAN002 · Rev. 09-2026 · 3 págs · 0,9 MB', u:'/equipos/manuales/instructivo-calibracion-valvulas.pdf'}
+];
+document.getElementById('mans').innerHTML = MANUALES.map(m=>
+ '<a class="man" href="'+m.u+'" target="_blank" rel="noopener">'+
+  '<span class="man__pdf">PDF</span>'+
+  '<div><h3>'+m.t+'</h3><p>'+m.s+'</p><span class="man__ref">'+m.r+'</span></div>'+
+  '<span class="man__go">↓</span></a>').join('');
+
+arrancar('/asistencia-tecnica-divica/', false);
+</script>
+</body>
+</html>

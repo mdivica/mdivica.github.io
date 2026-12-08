@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipo Mixto de Alcantarillado DVMC | Fabricante DIVICA Venezuela</title>
+<meta name="description" content="Equipo diseñado para la limpieza y mantenimiento eficiente de redes de alcantarillado. Combina sistema de succión por vacío y agua a alta presión para…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+.fic{display:grid;grid-template-columns:1.08fr .92fr;gap:var(--s5);
+  padding:var(--s6) 0;align-items:start}
+.fic__m{position:sticky;top:110px;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border);background:var(--surface)}
+.fic__m{padding:0}
+/* Galería: la foto grande se muestra COMPLETA (sin recorte) */
+.gal__v{position:relative;background:#EEF0F3;aspect-ratio:4/3}
+.gal__v img{width:100%;height:100%;object-fit:contain;display:block}
+.gal__b{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(27,47,78,.82);color:#fff;font-size:22px;line-height:44px;cursor:pointer;z-index:2}
+.gal__b:hover{background:var(--accent)}
+.gal__b--a{left:12px}.gal__b--s{right:12px}
+.gal__n{position:absolute;bottom:12px;right:12px;background:rgba(27,47,78,.85);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:.08em;padding:4px 9px;border-radius:6px}
+.gal__t{display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:thin}
+.gal__t button{flex:0 0 auto;width:92px;aspect-ratio:3/2;padding:0;border:2px solid transparent;
+  border-radius:8px;overflow:hidden;cursor:pointer;background:#E9EBEE;opacity:.7;transition:opacity .2s,border-color .2s}
+.gal__t button img{width:100%;height:100%;object-fit:cover;display:block}
+.gal__t button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.gal__t button:hover{opacity:1}
+@media(max-width:560px){.gal__t button{width:74px}.gal__b{width:38px;height:38px;line-height:38px;font-size:19px}}
+.fic h1{font-size:clamp(30px,3.9vw,54px);margin:var(--s2) 0}
+.fic__sku{font-size:12px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint)}
+.fic__d{color:var(--muted);font-size:17px;margin-bottom:var(--s4)}
+.fic__acc{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:var(--s4)}
+
+/* Tabla de especificaciones */
+.spec{border-top:2px solid var(--navy)}
+.spec h2{font-size:22px;padding:var(--s3) 0 var(--s2)}
+.spec__f{display:grid;grid-template-columns:minmax(150px,.8fr) 1.2fr;gap:var(--s3);
+  padding:14px 0;border-bottom:1px solid var(--border)}
+.spec__f dt{font-size:12px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);padding-top:3px}
+.spec__f dd{font-size:16px;font-weight:500}
+@media(max-width:980px){.fic{grid-template-columns:1fr;gap:var(--s3);padding:var(--s5) 0}
+  .fic__m{position:static}}
+@media(max-width:560px){.spec__f{grid-template-columns:1fr;gap:4px}}
+
+/* Otros equipos */
+.otros{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+@media(max-width:900px){.otros{grid-template-columns:1fr}}
+.otros .eq{grid-column:auto}
+</style>
+<link rel="canonical" href="https://www.mdivica.com/equipo-alcantarillado/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIVICA">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="Equipo Mixto de Alcantarillado DVMC | Fabricante DIVICA Venezuela">
+<meta property="og:description" content="Equipo diseñado para la limpieza y mantenimiento eficiente de redes de alcantarillado. Combina sistema de succión por vacío y agua a alta presión para…">
+<meta property="og:url" content="https://www.mdivica.com/equipo-alcantarillado/">
+<meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-blanco.jpg">
+<link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+</head>
+<body>
+
+<header class="ph" style="padding:0">
+  <div class="ph__in" style="padding-top:var(--s5);padding-bottom:var(--s5)">
+    <p class="miga"><a href="/">Inicio</a> › <a href="/productos-divica/">Equipos</a> › <span id="migaCat"></span></p>
+    <span class="et" id="phCat"></span>
+    <h1 id="phTitulo"></h1>
+  </div>
+</header>
+
+<div class="marco">
+  <div class="fic">
+    <div class="fic__m rev">
+      <div class="gal__v">
+        <img id="fImg" src="" alt="">
+        <button class="gal__b gal__b--a" id="gAnt" aria-label="Foto anterior">‹</button>
+        <button class="gal__b gal__b--s" id="gSig" aria-label="Foto siguiente">›</button>
+        <span class="gal__n" id="gNum"></span>
+      </div>
+      <div class="gal__t" id="gMin"></div>
+    </div>
+    <div class="rev">
+      <span class="fic__sku" id="fSku"></span>
+      <h1 id="fTitulo">Equipo Mixto de Alcantarillado DVMC</h1>
+      <p class="fic__d" id="fDesc"></p>
+      <div class="fic__acc">
+        <a class="btn btn--sol" id="fWa" href="#" target="_blank" rel="noopener">Cotizar este equipo</a>
+        <a class="btn btn--linea" href="/contacto/">Escribirnos</a>
+      </div>
+      <div class="spec">
+        <h2>Especificaciones</h2>
+        <dl id="fSpecs"></dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="sec marco" style="padding-top:0">
+  <div class="cab rev"><h2>Otros equipos</h2></div>
+  <div class="otros" id="otros"></div>
+</section>
+
+<script>window.FICHA_ID=11;</script>
+<script src="/assets/datos.js"></script>
+<script src="/assets/comun.js"></script>
+<script>
+const id = window.FICHA_ID || new URLSearchParams(location.search).get('id') || 1;
+const e  = equipoPorId(id);
+const cat = catPorId(e.cat);
+
+document.getElementById('migaCat').textContent = e.name;
+document.getElementById('phCat').textContent   = cat.label;
+document.getElementById('phTitulo').textContent= e.name;
+document.getElementById('fTitulo').textContent = e.name;
+document.getElementById('fSku').textContent    = 'REF. ' + e.sku;
+document.getElementById('fDesc').textContent   = e.desc;
+
+/* Galería con todas las fotos del equipo */
+const FOTOS = fotosDe(e);
+const img = document.getElementById('fImg'), gMin = document.getElementById('gMin');
+let actual = 0;
+gMin.innerHTML = FOTOS.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"><img src="'+urlFoto(u,300)+'" alt="" loading="lazy"></button>').join('');
+function verFoto(k){
+  actual = (k + FOTOS.length) % FOTOS.length;
+  img.src = urlFoto(FOTOS[actual], 1600);
+  img.alt = e.name + ' — foto ' + (actual+1) + ' de ' + FOTOS.length + ' — fabricante DIVICA Venezuela';
+  document.getElementById('gNum').textContent = (actual+1) + ' / ' + FOTOS.length;
+  gMin.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current', i===actual));
+  const b = gMin.children[actual]; if(b) b.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+gMin.addEventListener('click', ev=>{ const b=ev.target.closest('button'); if(b) verFoto(+b.dataset.k); });
+document.getElementById('gAnt').onclick = ()=>verFoto(actual-1);
+document.getElementById('gSig').onclick = ()=>verFoto(actual+1);
+/* deslizar con el dedo en el teléfono */
+let x0=null; img.parentElement.addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
+img.parentElement.addEventListener('touchend',ev=>{ if(x0===null) return; const d=ev.changedTouches[0].clientX-x0; if(Math.abs(d)>40) verFoto(actual+(d<0?1:-1)); x0=null; });
+if(FOTOS.length < 2){ ['gAnt','gSig','gNum'].forEach(i=>document.getElementById(i).hidden=true); gMin.hidden=true; }
+verFoto(0);
+
+document.getElementById('fWa').href =
+  'https://wa.me/584144614433?text=' +
+  encodeURIComponent('Hola DIVICA, quiero cotizar el ' + e.name + ' (' + e.sku + ').');
+
+document.getElementById('fSpecs').innerHTML = e.specs.map(s =>
+  '<div class="spec__f"><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('');
+
+/* Tres equipos relacionados: primero de la misma categoría */
+const otros = EQUIPOS.filter(x => x.id !== e.id)
+  .sort((a,b) => (b.cat===e.cat) - (a.cat===e.cat))
+  .slice(0,3);
+document.getElementById('otros').innerHTML = otros.map(o =>
+  '<a class="eq rev" href="'+urlEquipo(o.id)+'">'+
+   '<div class="eq__m"><span class="eq__n">'+catPorId(o.cat).label+'</span>'+
+    '<img src="'+urlFoto(o.img,900)+'" alt="'+o.name+'" loading="lazy"></div>'+
+   '<div class="eq__c"><h3>'+o.name+'</h3>'+
+    '<p class="eq__d">'+o.desc.slice(0,100)+'…</p>'+
+    '<span class="eq__v">Ver ficha →</span></div></a>').join('');
+
+arrancar('/productos-divica/', false);
+</script>
+</body>
+</html>

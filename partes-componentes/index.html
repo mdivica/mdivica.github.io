@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repuestos y componentes para tanques vacuum y remolques | DIVICA</title>
+<meta name="description" content="Repuestos y partes para tanques vacuum y equipos de carga pesada en Venezuela. Bombas, válvulas, paletas, motores y más. DIVICA Envío nacional: +58 414-9451507.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+.filtros{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.fil{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:9px 16px;border-radius:var(--r);border:1px solid var(--border);
+  background:var(--surface);color:#434C57;cursor:pointer;transition:all var(--tr)}
+.fil:hover{border-color:var(--navy)}
+.fil.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fil b{font-weight:600;opacity:.6;margin-left:5px}
+
+.busc{display:flex;max-width:460px;margin-bottom:var(--s3);
+  border:2px solid var(--navy);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.busc input{flex:1;border:0;padding:13px 16px;font-family:'Barlow',sans-serif;
+  font-size:15px;outline:none;min-width:0;background:transparent}
+.busc input::placeholder{color:var(--faint)}
+.busc span{display:grid;place-items:center;padding:0 16px;color:var(--faint);font-size:17px}
+
+/* Retícula de repuestos: más densa que la de equipos */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+
+.p{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;display:flex;flex-direction:column;cursor:pointer;
+  transition:box-shadow var(--tr),transform var(--tr);text-align:left}
+.p:hover{box-shadow:0 14px 32px rgba(27,47,78,.13);transform:translateY(-3px)}
+.p__m{aspect-ratio:1;background:#fff;padding:var(--s2);display:grid;place-items:center;
+  border-bottom:1px solid var(--border)}
+.p__m img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.p:hover .p__m img{transform:scale(1.06)}
+.p__c{padding:var(--s2) 18px 18px;display:flex;flex-direction:column;flex:1}
+.p__sku{font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+  text-transform:uppercase;margin-bottom:6px}
+.p h3{font-size:18px;line-height:1.05;margin-bottom:5px}
+.p__sub{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:9px}
+.p__d{color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.p__v{margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--navy)}
+
+/* Modal de detalle */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(10,16,26,.72);
+  display:none;place-items:center;padding:var(--s3);backdrop-filter:blur(3px)}
+.modal.on{display:grid}
+.modal__c{background:var(--surface);border-radius:var(--r);max-width:880px;width:100%;
+  max-height:88vh;overflow:auto;position:relative}
+.modal__x{position:absolute;top:14px;right:16px;z-index:3;background:var(--bg);
+  border:1px solid var(--border);border-radius:50%;width:38px;height:38px;
+  font-size:20px;cursor:pointer;color:var(--muted);line-height:1}
+.modal__x:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.modal__g{display:grid;grid-template-columns:1fr 1.15fr}
+@media(max-width:760px){.modal__g{grid-template-columns:1fr}}
+.modal__m{background:#fff;padding:var(--s4);display:grid;place-items:center;
+  border-right:1px solid var(--border)}
+.modal__m img{max-width:100%;max-height:330px;object-fit:contain}
+.modal__t{padding:var(--s4)}
+.modal__t h2{font-size:28px;margin:6px 0 8px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:var(--s2) 0}
+.tag{background:var(--accent-bg);color:#8A4414;font-size:11.5px;font-weight:600;
+  padding:5px 10px;border-radius:6px}
+.modal dl{margin-top:var(--s3);border-top:2px solid var(--navy)}
+.modal .f{display:grid;grid-template-columns:minmax(120px,.8fr) 1.2fr;gap:var(--s2);
+  padding:11px 0;border-bottom:1px solid var(--border)}
+.modal dt{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.modal dd{font-size:15px;font-weight:500}
+.vacio{text-align:center;padding:var(--s5);color:var(--muted)}
+</style>
+<link rel="canonical" href="https://www.mdivica.com/partes-componentes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIVICA">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="Repuestos y componentes para tanques vacuum y remolques | DIVICA">
+<meta property="og:description" content="Repuestos y partes para tanques vacuum y equipos de carga pesada en Venezuela. Bombas, válvulas, paletas, motores y más. DIVICA Envío nacional: +58 414-9451507.">
+<meta property="og:url" content="https://www.mdivica.com/partes-componentes/">
+<meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-blanco.jpg">
+<link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+</head>
+<body>
+
+<header class="ph">
+  <div class="ph__in">
+    <p class="miga"><a href="/">Inicio</a> › Partes y componentes</p>
+    <span class="et">Catálogo Oficial de Repuestos</span>
+    <h1>Partes y repuestos originales DIVICA</h1>
+    <p>Repuestos genuinos para Tanques Vacuum, Frac Tanks y equipos de transporte pesado.</p>
+  </div>
+</header>
+
+<section class="sec marco">
+  <div class="busc">
+    <input id="q" type="search" placeholder="Buscar repuesto, SKU o equipo compatible…" aria-label="Buscar repuesto">
+    <span>⌕</span>
+  </div>
+  <div class="filtros" id="filtros"></div>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:var(--s3)" id="conteo"></p>
+  <div class="pgrid" id="grid"></div>
+  <p class="vacio" id="vacio" style="display:none">Sin resultados. Prueba con otra palabra o limpia el filtro.</p>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTit">
+  <div class="modal__c">
+    <button class="modal__x" id="mX" aria-label="Cerrar">×</button>
+    <div class="modal__g">
+      <div class="modal__m"><img id="mImg" src="" alt=""></div>
+      <div class="modal__t">
+        <span class="p__sku" id="mSku"></span>
+        <h2 id="mTit"></h2>
+        <p class="p__sub" id="mSub"></p>
+        <p style="color:var(--muted);font-size:15.5px" id="mDesc"></p>
+        <div class="tags" id="mTags"></div>
+        <dl id="mSpecs"></dl>
+        <a class="btn btn--sol" id="mWa" href="#" target="_blank" rel="noopener"
+           style="margin-top:var(--s3);display:block;text-align:center">Consultar disponibilidad</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/datos-partes.js"></script>
+<script src="/assets/comun.js"></script>
+<script>
+let catAct='todos', txt='';
+
+document.getElementById('filtros').innerHTML =
+  '<button class="fil on" data-c="todos">Todos <b>'+PARTES.length+'</b></button>' +
+  CATS_P.map(c=>{
+    const n = PARTES.filter(p=>p.cat===c.id).length;
+    return n ? '<button class="fil" data-c="'+c.id+'">'+c.label+' <b>'+n+'</b></button>' : '';
+  }).join('');
+
+function pintar(){
+  const t = txt.trim().toLowerCase();
+  const lista = PARTES.filter(p=>{
+    if(catAct!=='todos' && p.cat!==catAct) return false;
+    if(!t) return true;
+    const heno = (p.name+' '+p.sku+' '+p.sub+' '+p.desc+' '+
+                  (p.compat||[]).join(' ')+' '+
+                  p.specs.map(s=>s.join(' ')).join(' ')).toLowerCase();
+    return heno.includes(t);
+  });
+
+  document.getElementById('grid').innerHTML = lista.map(p=>
+    '<button class="p" data-id="'+p.id+'">'+
+     '<div class="p__m"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" decoding="async"></div>'+
+     '<div class="p__c"><span class="p__sku">'+p.sku+'</span><h3>'+p.name+'</h3>'+
+      '<p class="p__sub">'+p.sub+'</p>'+
+      '<p class="p__d">'+p.desc.slice(0,95)+(p.desc.length>95?'…':'')+'</p>'+
+      '<span class="p__v">Ver detalle →</span></div></button>').join('');
+
+  document.getElementById('vacio').style.display = lista.length ? 'none':'block';
+  document.getElementById('conteo').textContent =
+    lista.length + (lista.length===1?' repuesto':' repuestos') +
+    (catAct!=='todos' ? ' en '+catParte(catAct).label : '');
+}
+
+document.getElementById('filtros').addEventListener('click', ev=>{
+  const b = ev.target.closest('.fil'); if(!b) return;
+  document.querySelectorAll('.fil').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); catAct=b.dataset.c; pintar();
+});
+document.getElementById('q').addEventListener('input', e=>{ txt=e.target.value; pintar(); });
+
+/* Modal */
+const modal=document.getElementById('modal');
+function abrir(id){
+  const p = parteporId(id);
+  document.getElementById('mSku').textContent = p.sku;
+  document.getElementById('mTit').textContent = p.name;
+  document.getElementById('mSub').textContent = p.sub;
+  document.getElementById('mDesc').textContent = p.desc;
+  const im=document.getElementById('mImg'); im.src=p.img; im.alt=p.name;
+  document.getElementById('mTags').innerHTML =
+    (p.compat||[]).map(c=>'<span class="tag">'+c+'</span>').join('');
+  document.getElementById('mSpecs').innerHTML =
+    p.specs.map(s=>'<div class="f"><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('');
+  document.getElementById('mWa').href =
+    'https://wa.me/584144614433?text=' +
+    encodeURIComponent('Hola DIVICA, necesito el repuesto '+p.name+' ('+p.sku+'). ¿Tienen disponibilidad?');
+  modal.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function cerrar(){ modal.classList.remove('on'); document.body.style.overflow=''; }
+document.getElementById('grid').addEventListener('click', ev=>{
+  const b=ev.target.closest('.p'); if(b) abrir(b.dataset.id);
+});
+document.getElementById('mX').addEventListener('click', cerrar);
+modal.addEventListener('click', ev=>{ if(ev.target===modal) cerrar(); });
+document.addEventListener('keydown', ev=>{ if(ev.key==='Escape') cerrar(); });
+
+pintar();
+arrancar('/partes-componentes/', false);
+</script>
+</body>
+</html>

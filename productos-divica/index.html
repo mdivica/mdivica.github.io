@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipos para la industria petrolera y carga pesada | DIVICA</title>
+<meta name="description" content="Tanques vacuum, frac tanks, low boys, plataformas, cisternas y equipos a la medida, diseñados y fabricados en Venezuela por DIVICA. Fabricante directo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+/* El titular es largo: se baja un punto para que respire */
+.ph h1{font-size:clamp(30px,4.1vw,56px);max-width:26ch}
+.ph p .bandera{vertical-align:-5px;margin-left:8px;width:29px;height:20px}
+
+/* Filtros por categoría */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:var(--s4)}
+.fil{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  padding:10px 18px;border-radius:var(--r);border:1px solid var(--border);
+  background:var(--surface);color:#434C57;cursor:pointer;transition:all var(--tr)}
+.fil:hover{border-color:var(--navy)}
+.fil.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fil b{font-weight:600;opacity:.6;margin-left:6px}
+
+/* Buscador */
+.busc{display:flex;max-width:460px;margin-bottom:var(--s3);
+  border:2px solid var(--navy);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.busc input{flex:1;border:0;padding:13px 16px;font-family:'Barlow',sans-serif;
+  font-size:15px;outline:none;min-width:0;background:transparent}
+.busc input::placeholder{color:var(--faint)}
+.busc span{display:grid;place-items:center;padding:0 16px;color:var(--faint);font-size:17px}
+
+.catdesc{background:var(--accent-bg);border:1px solid #F3D9C4;border-radius:var(--r);
+  padding:var(--s3);margin-bottom:var(--s4);color:#7A3B10;font-size:15.5px;display:none}
+.catdesc.on{display:block}
+
+/* Retícula uniforme para el catálogo completo */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+@media(max-width:1000px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.cat-grid{grid-template-columns:1fr}}
+.cat-grid .eq{grid-column:auto}
+.sku{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+  text-transform:uppercase;margin-bottom:6px;display:block}
+.vacio{text-align:center;padding:var(--s5);color:var(--muted)}
+</style>
+<link rel="canonical" href="https://www.mdivica.com/productos-divica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIVICA">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="Equipos para la industria petrolera y carga pesada | DIVICA">
+<meta property="og:description" content="Tanques vacuum, frac tanks, low boys, plataformas, cisternas y equipos a la medida, diseñados y fabricados en Venezuela por DIVICA. Fabricante directo.">
+<meta property="og:url" content="https://www.mdivica.com/productos-divica/">
+<meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-blanco.jpg">
+<link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+</head>
+<body>
+
+<header class="ph">
+  <div class="ph__bg"><img src="/equipos/fotos/vacuum-160-flota-gris-2.jpg" alt=""></div>
+  <div class="ph__in">
+    <p class="miga"><a href="/">Inicio</a> › Equipos</p>
+    <h1>Diseño y fabricación de equipos para Oil &amp; Gas, transporte de carga y gestión ambiental</h1>
+    <p>Todos nuestros equipos son diseñados con ingeniería, con propósito y 100% en Venezuela. <span class="bandera" aria-label="Venezuela"></span></p>
+  </div>
+</header>
+
+<section class="sec marco">
+  <div class="busc">
+    <input id="q" type="search" placeholder="Buscar equipo, SKU o especificación…" aria-label="Buscar equipo">
+    <span>⌕</span>
+  </div>
+  <div class="filtros" id="filtros"></div>
+  <p class="catdesc" id="catdesc"></p>
+  <div class="cat-grid" id="grid"></div>
+  <p class="vacio" id="vacio" style="display:none">Sin resultados. Prueba con otra palabra o limpia el filtro.</p>
+</section>
+
+<script src="/assets/datos.js"></script>
+<script src="/assets/comun.js"></script>
+<script>
+let catActiva='todos', texto='';
+
+/* Botones de filtro, con el conteo real por categoría */
+/* Sin contadores: no queremos comunicar un catálogo cerrado */
+document.getElementById('filtros').innerHTML =
+  '<button class="fil on" data-c="todos">Todos</button>' +
+  CATS.map(c=>'<button class="fil" data-c="'+c.id+'">'+c.label+'</button>').join('');
+
+function pintar(){
+  const t = texto.trim().toLowerCase();
+  const lista = EQUIPOS.filter(e=>{
+    const okCat = catActiva==='todos' || e.cat===catActiva;
+    if(!okCat) return false;
+    if(!t) return true;
+    const heno = (e.name+' '+e.sku+' '+e.desc+' '+e.specs.map(s=>s.join(' ')).join(' ')).toLowerCase();
+    return heno.includes(t);
+  });
+
+  document.getElementById('grid').innerHTML = lista.map(e=>
+    '<a class="eq" href="'+urlEquipo(e.id)+'">'+
+     '<div class="eq__m"><span class="eq__n">'+catPorId(e.cat).label+'</span>'+
+      '<img src="'+urlFoto(e.img,900)+'" alt="'+e.name+'" loading="lazy" decoding="async"></div>'+
+     '<div class="eq__c"><span class="sku">'+e.sku+'</span><h3>'+e.name+'</h3>'+
+      '<p class="eq__d">'+e.desc.slice(0,135)+(e.desc.length>135?'…':'')+'</p>'+
+      '<span class="eq__v">Ver ficha →</span></div></a>').join('');
+
+  document.getElementById('vacio').style.display = lista.length ? 'none' : 'block';
+
+  const cd = document.getElementById('catdesc');
+  if(catActiva==='todos'){ cd.classList.remove('on'); }
+  else { cd.textContent = catPorId(catActiva).desc; cd.classList.add('on'); }
+}
+
+document.getElementById('filtros').addEventListener('click', ev=>{
+  const b = ev.target.closest('.fil'); if(!b) return;
+  document.querySelectorAll('.fil').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  catActiva = b.dataset.c;
+  pintar();
+});
+document.getElementById('q').addEventListener('input', ev=>{ texto = ev.target.value; pintar(); });
+
+pintar();
+arrancar('/productos-divica/', true);
+</script>
+</body>
+</html>
