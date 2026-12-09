@@ -31,7 +31,7 @@ function montarCabecera(activa){
       '<a href="tel:+584144614433">+58 414-461-4433</a><span>/</span>' +
       '<a href="tel:+584149451507">+58 414-945-1507</a><span>·</span>' +
       '<a href="mailto:ndiaz@mdivica.com">ndiaz@mdivica.com</a><span>/</span>' +
-      '<a href="mailto:administracion@mdivica.com">administracion@mdivica.com</a>' +
+      '<a href="mailto:operaciones@mdivica.com">operaciones@mdivica.com</a>' +
     '</div></div>' +
     '<nav class="nav"><div class="nav__in">' +
       '<a class="logo" href="/"><img src="'+LOGO+'" alt="Multiservicios DIVICA, C.A."></a>' +
@@ -81,7 +81,7 @@ function montarPie(conMarcas){
       '<a href="tel:+584149451507">0414-945-1507</a> · ' +
       '<a href="tel:+584144614433">0414-461-4433</a> · ' +
       '<a href="mailto:ndiaz@mdivica.com">ndiaz@mdivica.com</a> · ' +
-      '<a href="mailto:administracion@mdivica.com">administracion@mdivica.com</a>' +
+      '<a href="mailto:operaciones@mdivica.com">operaciones@mdivica.com</a>' +
     '</footer>');
 }
 
