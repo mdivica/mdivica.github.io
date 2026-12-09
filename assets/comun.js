@@ -109,6 +109,8 @@ function arrancar(activa, conMarcas){
   animarEntradas();
   menuMovil();
   servicios();
+  botonWhatsApp();
+  medirContactos();
 }
 
 /* ── Menú en el teléfono (botón ☰) ── */
@@ -137,4 +139,48 @@ function servicios(){
     s.src = 'https://www.chatbase.co/embed.min.js'; s.id = 'LIwYYQyu-GcBORGT-iCW-'; s.domain = 'www.chatbase.co';
     document.body.appendChild(s); };
   (document.readyState === 'complete') ? cargarChat() : addEventListener('load', cargarChat);
+}
+
+/* ── Botón flotante de WhatsApp (abajo a la izquierda; el chat va a la derecha) ──
+   El mensaje cambia según la página: en una ficha ya menciona el equipo. */
+function botonWhatsApp(){
+  let msg = 'Hola DIVICA, necesito información sobre sus equipos.';
+  try{
+    if(window.FICHA_ID && typeof equipoPorId === 'function'){
+      const e = equipoPorId(window.FICHA_ID);
+      msg = 'Hola DIVICA, quiero cotizar el ' + e.name + (e.sku ? ' (' + e.sku + ')' : '') + '.';
+    } else if(/partes-componentes/.test(location.pathname)){
+      msg = 'Hola DIVICA, necesito información sobre partes y repuestos.';
+    } else if(/asistencia-tecnica/.test(location.pathname)){
+      msg = 'Hola DIVICA, necesito asistencia técnica para mi equipo.';
+    }
+  }catch(e){}
+  const a = document.createElement('a');
+  a.className = 'wa-flot'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = WA + '?text=' + encodeURIComponent(msg);
+  a.setAttribute('aria-label', 'Escríbenos por WhatsApp');
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span>Cotizar por WhatsApp</span>';
+  document.body.appendChild(a);
+  const st = document.createElement('style');
+  st.textContent = '.wa-flot{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;height:56px;padding:0 13px;border-radius:30px;background:#25D366;color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}' +
+    '.wa-flot:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.28)}' +
+    '.wa-flot span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s}' +
+    '.wa-flot:hover span{max-width:220px;padding-right:6px}' +
+    '@media(min-width:1041px){.wa-flot span{max-width:220px;padding-right:6px}}' +
+    '@media(max-width:600px){.wa-flot{left:14px;bottom:14px;height:54px;padding:0 12px}}';
+  document.head.appendChild(st);
+}
+
+/* ── Medición de contactos en Google Analytics ──
+   Eventos: clic_whatsapp, clic_llamada, clic_correo, formulario_enviado (con la página de origen). */
+function medirContactos(){
+  const ev = (nombre, extra) => { try{ gtag('event', nombre, Object.assign({pagina: location.pathname, transport_type: 'beacon'}, extra || {})); }catch(e){} };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+    const h = a.getAttribute('href') || '';
+    if(/wa\.me|whatsapp/i.test(h)) ev('clic_whatsapp', {boton: a.classList.contains('wa-flot') ? 'flotante' : 'pagina'});
+    else if(/^tel:/i.test(h)) ev('clic_llamada');
+    else if(/^mailto:/i.test(h)) ev('clic_correo');
+  }, true);
+  document.addEventListener('submit', e => { if(e.target && e.target.id === 'f') ev('formulario_enviado'); }, true);
 }
