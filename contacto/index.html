@@ -87,7 +87,7 @@ a.via:hover{border-color:var(--accent);box-shadow:0 10px 26px rgba(27,47,78,.1)}
       </a>
       <a class="via" href="mailto:ndiaz@mdivica.com">
         <span class="via__n">03</span>
-        <div><h3>Correo</h3><p>ndiaz@mdivica.com<br>administracion@mdivica.com<br>mdivica@hotmail.com</p></div>
+        <div><h3>Correo</h3><p>ndiaz@mdivica.com<br>operaciones@mdivica.com<br>mdivica@hotmail.com</p></div>
       </a>
       <div class="via">
         <span class="via__n">04</span>
@@ -140,7 +140,7 @@ const TEMAS=['Tanque Vacuum','Frac Tank','Low Boy / Cama baja','Plataforma 2 y 3
 document.getElementById('tema').insertAdjacentHTML('beforeend',
   TEMAS.map(t=>'<option>'+t+'</option>').join(''));
 
-/* Envío real: llega a ndiaz@mdivica.com con copia a administracion@mdivica.com (servicio FormSubmit).
+/* Envío real: llega a ndiaz@mdivica.com con copia a operaciones@mdivica.com (servicio FormSubmit).
    Si falla, ofrece enviarlo por WhatsApp. */
 document.getElementById('f').addEventListener('submit', ev=>{
   ev.preventDefault();
@@ -152,7 +152,7 @@ document.getElementById('f').addEventListener('submit', ev=>{
   fetch('https://formsubmit.co/ajax/ndiaz@mdivica.com',{method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({_subject:'🔔 Nuevo contacto desde mdivica.com — '+d.tema, _template:'table', _captcha:'false',
-      _cc:'administracion@mdivica.com', 'Nombre':d.nombre, 'Empresa':d.empresa||'—', 'Teléfono / WhatsApp':d.telefono,
+      _cc:'operaciones@mdivica.com', 'Nombre':d.nombre, 'Empresa':d.empresa||'—', 'Teléfono / WhatsApp':d.telefono,
       'Correo':d.email, 'Interés':d.tema, 'Mensaje':d.mensaje})})
   .then(r=>r.json().then(j=>({ok:r.ok,j})))
   .then(res=>{ if(res.ok && (res.j.success==='true'||res.j.success===true)){
