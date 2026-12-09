@@ -53,6 +53,23 @@
 .otros{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 @media(max-width:900px){.otros{grid-template-columns:1fr}}
 .otros .eq{grid-column:auto}
+
+/* Detalles SEO de la ficha */
+.ph .ph__t{font-size:clamp(36px,5.2vw,74px);color:#fff;max-width:18ch;margin-top:0}
+.det{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s5);padding:var(--s5) 0 var(--s6);border-top:1px solid var(--border)}
+.det h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:var(--s2)}
+.det p{color:var(--muted);font-size:16.5px;line-height:1.65;margin-bottom:14px}
+.det ul{list-style:none;padding:0;margin:0 0 var(--s4)}
+.det li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--border);font-size:15.5px}
+.det li::before{content:"";position:absolute;left:3px;top:17px;width:9px;height:9px;background:var(--accent);border-radius:2px}
+.det__t{width:100%;border-collapse:collapse;font-size:15px}
+.det__t th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px 10px 0;vertical-align:top;width:42%}
+.det__t td{padding:10px 0;font-weight:500}
+.det__t tr{border-bottom:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--navy)}
+.faq details p{margin:10px 0 0}
+@media(max-width:900px){.det{grid-template-columns:1fr;gap:var(--s3)}}
 </style>
 <link rel="canonical" href="https://www.mdivica.com/tanque-estacionario/">
 <meta property="og:type" content="website">
@@ -63,6 +80,7 @@
 <meta property="og:url" content="https://www.mdivica.com/tanque-estacionario/">
 <meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-blanco.jpg">
 <link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.mdivica.com/"},{"@type":"ListItem","position":2,"name":"Productos","item":"https://www.mdivica.com/productos-divica/"},{"@type":"ListItem","position":3,"name":"Tanque Estacionario para Fluidos","item":"https://www.mdivica.com/tanque-estacionario/"}]}</script>
 </head>
 <body>
 
@@ -70,7 +88,7 @@
   <div class="ph__in" style="padding-top:var(--s5);padding-bottom:var(--s5)">
     <p class="miga"><a href="/">Inicio</a> › <a href="/productos-divica/">Equipos</a> › <span id="migaCat"></span></p>
     <span class="et" id="phCat"></span>
-    <h1 id="phTitulo"></h1>
+    <p class="st ph__t" id="phTitulo">Tanque Estacionario para Fluidos</p>
   </div>
 </header>
 
@@ -101,6 +119,19 @@
   </div>
 </div>
 
+<section class="marco det" aria-label="Información del equipo">
+  <div>
+    <h2>Tanque Estacionario para Fluidos: descripción</h2>
+      <p>Solución segura para almacenamiento temporal o permanente de agua, químicos y fluidos industriales. Adaptable a plantas industriales, obras civiles y operaciones petroleras. Se fabrica a la capacidad y configuración que requiera tu operación.</p>
+  </div>
+  <div>
+    <h2>Aplicaciones</h2>
+    <ul><li>Plantas industriales</li><li>Obras civiles</li><li>Operaciones petroleras</li><li>Agua y químicos</li></ul>
+    <h2>Ficha técnica</h2>
+    <table class="det__t"><tr><th>Capacidad</th><td>A requerimiento del cliente</td></tr><tr><th>Material</th><td>Acero al carbono ASTM A-36</td></tr><tr><th>Recubrimiento</th><td>Anticorrosivo según fluido a almacenar</td></tr><tr><th>Accesorios</th><td>Bocas de visita, venteo, válvulas y medición</td></tr><tr><th>Configuración</th><td>Diseño a la medida con ingeniería DIVICA</td></tr></table>
+  </div>
+</section>
+
 <section class="sec marco" style="padding-top:0">
   <div class="cab rev"><h2>Otros equipos</h2></div>
   <div class="otros" id="otros"></div>
@@ -125,7 +156,7 @@ document.getElementById('fDesc').textContent   = e.desc;
 const FOTOS = fotosDe(e);
 const img = document.getElementById('fImg'), gMin = document.getElementById('gMin');
 let actual = 0;
-gMin.innerHTML = FOTOS.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"><img src="'+urlFoto(u,300)+'" alt="" loading="lazy"></button>').join('');
+gMin.innerHTML = FOTOS.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"><img src="'+urlFoto(u,300)+'" alt="'+e.name+' — foto '+(k+1)+'" loading="lazy"></button>').join('');
 function verFoto(k){
   actual = (k + FOTOS.length) % FOTOS.length;
   img.src = urlFoto(FOTOS[actual], 1600);

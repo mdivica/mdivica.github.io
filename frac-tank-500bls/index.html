@@ -53,6 +53,23 @@
 .otros{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 @media(max-width:900px){.otros{grid-template-columns:1fr}}
 .otros .eq{grid-column:auto}
+
+/* Detalles SEO de la ficha */
+.ph .ph__t{font-size:clamp(36px,5.2vw,74px);color:#fff;max-width:18ch;margin-top:0}
+.det{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s5);padding:var(--s5) 0 var(--s6);border-top:1px solid var(--border)}
+.det h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:var(--s2)}
+.det p{color:var(--muted);font-size:16.5px;line-height:1.65;margin-bottom:14px}
+.det ul{list-style:none;padding:0;margin:0 0 var(--s4)}
+.det li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--border);font-size:15.5px}
+.det li::before{content:"";position:absolute;left:3px;top:17px;width:9px;height:9px;background:var(--accent);border-radius:2px}
+.det__t{width:100%;border-collapse:collapse;font-size:15px}
+.det__t th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px 10px 0;vertical-align:top;width:42%}
+.det__t td{padding:10px 0;font-weight:500}
+.det__t tr{border-bottom:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--navy)}
+.faq details p{margin:10px 0 0}
+@media(max-width:900px){.det{grid-template-columns:1fr;gap:var(--s3)}}
 </style>
 <link rel="canonical" href="https://www.mdivica.com/frac-tank-500bls/">
 <meta property="og:type" content="website">
@@ -63,6 +80,8 @@
 <meta property="og:url" content="https://www.mdivica.com/frac-tank-500bls/">
 <meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-blanco.jpg">
 <link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.mdivica.com/"},{"@type":"ListItem","position":2,"name":"Productos","item":"https://www.mdivica.com/productos-divica/"},{"@type":"ListItem","position":3,"name":"Frac Tank MDFT-DFT","item":"https://www.mdivica.com/frac-tank-500bls/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es un frac tank?","acceptedAnswer":{"@type":"Answer","text":"Es un tanque de almacenamiento portátil sobre tren de rodaje, usado en la industria petrolera para guardar combustibles, agua, ácidos, geles y fluidos de perforación en campo."}},{"@type":"Question","name":"¿Cuántos barriles tiene el frac tank DIVICA?","acceptedAnswer":{"@type":"Answer","text":"El modelo estándar tiene 500 barriles (79.490 litros) y también está disponible en 250 barriles."}},{"@type":"Question","name":"¿Cómo se moviliza un frac tank?","acceptedAnswer":{"@type":"Answer","text":"Va montado sobre su propio tren de rodaje, así que se puede mover con cualquier camión chuto."}},{"@type":"Question","name":"¿Se puede fabricar a la medida?","acceptedAnswer":{"@type":"Answer","text":"Sí. Ajustamos el diseño a los requerimientos especiales de cada operación y entregamos en toda Venezuela."}}]}</script>
 </head>
 <body>
 
@@ -70,7 +89,7 @@
   <div class="ph__in" style="padding-top:var(--s5);padding-bottom:var(--s5)">
     <p class="miga"><a href="/">Inicio</a> › <a href="/productos-divica/">Equipos</a> › <span id="migaCat"></span></p>
     <span class="et" id="phCat"></span>
-    <h1 id="phTitulo"></h1>
+    <p class="st ph__t" id="phTitulo">Frac Tank MDFT-DFT</p>
   </div>
 </header>
 
@@ -101,6 +120,31 @@
   </div>
 </div>
 
+<section class="marco det" aria-label="Información del equipo">
+  <div>
+    <h2>Frac Tank MDFT-DFT: descripción</h2>
+      <p>Nuestro modelo estándar tiene capacidad de 500 barriles y está diseñado para el almacenamiento seguro de combustibles, agua, ácidos, geles y fluidos de perforación en operaciones de campo en la industria petrolera.</p>
+      <p>Fabricados en acero al carbono certificado con recubrimiento anticorrosivo de alta duración, los Frac Tanks DIVICA se destacan por su resistencia en condiciones extremas de campo. Su diseño sobre tren de rodaje permite fácil movilización con cualquier camión chuto.</p>
+      <p>Incluye sistema de descarga con manifold múltiple en 6 pulgadas y tres salidas con válvulas de 4 pulgadas, puerto de carga en 4 pulgadas y drenaje en la parte trasera más baja del equipo.</p>
+      <p>Fabricación a medida disponible para requerimientos especiales de su operación. Entrega en todo Venezuela desde nuestra planta en Ejido, Mérida.</p>
+    <h2 style="margin-top:var(--s4)">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Qué es un frac tank?</summary><p>Es un tanque de almacenamiento portátil sobre tren de rodaje, usado en la industria petrolera para guardar combustibles, agua, ácidos, geles y fluidos de perforación en campo.</p></details>
+      <details><summary>¿Cuántos barriles tiene el frac tank DIVICA?</summary><p>El modelo estándar tiene 500 barriles (79.490 litros) y también está disponible en 250 barriles.</p></details>
+      <details><summary>¿Cómo se moviliza un frac tank?</summary><p>Va montado sobre su propio tren de rodaje, así que se puede mover con cualquier camión chuto.</p></details>
+      <details><summary>¿Se puede fabricar a la medida?</summary><p>Sí. Ajustamos el diseño a los requerimientos especiales de cada operación y entregamos en toda Venezuela.</p></details>
+    </div>
+  </div>
+  <div>
+    <h2>Aplicaciones</h2>
+    <ul><li>Fluidos de perforación y completación</li><li>Contención de combustibles en campo</li><li>Agua industrial y ácidos</li><li>Soporte a operaciones de workover y pulling</li></ul>
+    <h2>Incluye</h2>
+    <ul><li>Dos bocas de visita de 21&quot; para inspección y limpieza</li><li>Medidor de nivel</li><li>Tren de rodaje para movilización</li><li>Recubrimiento anticorrosivo de alta resistencia</li><li>Opcional: válvula arrestallama 3&quot;×6&quot; y válvula ventosa 8&quot;</li></ul>
+    <h2>Ficha técnica</h2>
+    <table class="det__t"><tr><th>Capacidad</th><td>500 bbl (79.490 L) · disponible 250 bbl</td></tr><tr><th>Material</th><td>Acero al carbono certificado ASTM A-36</td></tr><tr><th>Descarga</th><td>Manifold 6&quot; con 3 salidas y válvulas 4&quot;</td></tr><tr><th>Carga</th><td>Puerto de 4&quot;</td></tr><tr><th>Drenaje</th><td>Parte trasera más baja del equipo</td></tr><tr><th>Bocas de visita</th><td>2 × 21&quot;</td></tr><tr><th>Instrumentación</th><td>Medidor de nivel incluido</td></tr><tr><th>Movilización</th><td>Tren de rodaje — cualquier camión chuto</td></tr><tr><th>Recubrimiento</th><td>Anticorrosivo de alta resistencia</td></tr></table>
+  </div>
+</section>
+
 <section class="sec marco" style="padding-top:0">
   <div class="cab rev"><h2>Otros equipos</h2></div>
   <div class="otros" id="otros"></div>
@@ -125,7 +169,7 @@ document.getElementById('fDesc').textContent   = e.desc;
 const FOTOS = fotosDe(e);
 const img = document.getElementById('fImg'), gMin = document.getElementById('gMin');
 let actual = 0;
-gMin.innerHTML = FOTOS.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"><img src="'+urlFoto(u,300)+'" alt="" loading="lazy"></button>').join('');
+gMin.innerHTML = FOTOS.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Ver foto '+(k+1)+'"><img src="'+urlFoto(u,300)+'" alt="'+e.name+' — foto '+(k+1)+'" loading="lazy"></button>').join('');
 function verFoto(k){
   actual = (k + FOTOS.length) % FOTOS.length;
   img.src = urlFoto(FOTOS[actual], 1600);
