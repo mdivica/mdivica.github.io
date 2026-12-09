@@ -20,7 +20,7 @@ const EQUIPOS = [
   desc:'El equipo de referencia para recolección, transporte y descarga de líquidos, lodos y residuos industriales en Venezuela. Conjunto motor diésel de 4 cilindros acoplado a una robusta bomba de vacío, para operaciones de alto rendimiento.',
   img:'/equipos/fotos/tarjeta-vacuum.jpg',
   specs:[['Capacidad','160 bbl (25.440 L) · disponible 230 bbl'],
-         ['Bomba de vacío','JUROP o Battioni Pagani — 425 CFM'],
+         ['Bomba de vacío','425 CFM'],
          ['Válvula de seguridad de vacío','Calibrada a −18 inHg'],
          ['Presión de trabajo','15 PSI'],
          ['Motor','Diésel 4 cilindros — 90 HP'],
@@ -30,10 +30,10 @@ const EQUIPOS = [
          ['Dimensiones','11 × 2,40 × 3,50 m']]},
 
  {id:2, cat:'vacuum', sku:'DVE-VFMD-100', fotos:['https://images.squarespace-cdn.com/content/v1/677fe2dd9524f212e1de1b20/10f1ddb2-5b7e-40f1-9ce2-d687ffe6bdd1/BA4606D6-D617-4EDA-B380-70840D1BFB36.PNG', '/equipos/fotos/alto-vacio-vacflow-md.jpg', '/equipos/fotos/vacflow-limpieza-tanques.jpg', '/equipos/fotos/vacflow-recuperacion-derrames.jpg'], name:'Alto Vacío VAC-FLOW MD',
-  desc:'Sistema de alto vacío tipo semirremolque impulsado por blower lobular helicoidal JUROP HELIX 1500 con motor diésel independiente. Succiona líquidos, lodos y sólidos en operaciones exigentes.',
+  desc:'Sistema de alto vacío tipo semirremolque impulsado por blower tri-lobular helicoidal con motor diésel independiente. Succiona líquidos, lodos y sólidos en operaciones exigentes.',
   img:C+'v1/677fe2dd9524f212e1de1b20/10f1ddb2-5b7e-40f1-9ce2-d687ffe6bdd1/BA4606D6-D617-4EDA-B380-70840D1BFB36.PNG',
   specs:[['Capacidad','100 bbl (≈ 15.900 L)'],
-         ['Blower','JUROP HELIX 1500 — tri-lobular helicoidal'],
+         ['Blower','Tri-lobular helicoidal'],
          ['Caudal','≈ 5.000 CFM libre / 4.800 CFM @ 27 inHg'],
          ['Motor','Diésel independiente']]},
 
@@ -42,7 +42,7 @@ const EQUIPOS = [
   img:C+'v1/677fe2dd9524f212e1de1b20/13e2fdbc-f9f3-4273-9069-6a4deda435ae/e814f69a-2f54-4612-bf28-f589269e3f46.png',
   specs:[['Capacidad','60 – 80 bbl según configuración'],
          ['Montaje','Sobre chasis de camión'],
-         ['Bomba de vacío','JUROP o Battioni Pagani']]},
+         ['Bomba de vacío','Incluida, con motor propio']]},
 
  {id:4, cat:'almacen', sku:'DVE-MDFT-500', fotos:['/equipos/fotos/frac-tank-500-flota-azul.jpg', '/equipos/fotos/frac-tank-500-campo.jpg', '/equipos/fotos/frac-tank-500-flota-azul-2.jpg', '/equipos/fotos/frac-tank-500-trailer.jpg', '/equipos/fotos/frac-tank-500-par-trailer.jpg', '/equipos/fotos/frac-tank-500-campo-2.jpg', '/equipos/fotos/frac-tank-500-flota-campo.jpg', '/equipos/fotos/frac-tank-500-negro-campo.jpg', '/equipos/fotos/frac-tank-500-negro-largo.jpg', '/equipos/fotos/frac-tank-500-negro-escalera.jpg', '/equipos/fotos/frac-tank-500-carretera.jpg', '/equipos/fotos/frac-tank-500-negro.jpg', '/equipos/fotos/frac-tank-500-operacion.jpg'], name:'Frac Tank MDFT-DFT',
   desc:'Tanque de almacenamiento portátil sobre tren de rodaje para la industria petrolera. Almacenamiento seguro de combustibles, agua, ácidos, geles y fluidos de producción.',
