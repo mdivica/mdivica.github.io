@@ -21,7 +21,7 @@ const EQUIPOS = [
   img:'/equipos/fotos/tarjeta-vacuum.jpg',
   specs:[['Capacidad','160 bbl (25.440 L) · disponible 230 bbl'],
          ['Bomba de vacío','JUROP o Battioni Pagani — 425 CFM'],
-         ['Vacío máximo','28 inHg'],
+         ['Válvula de seguridad de vacío','Calibrada a −18 inHg'],
          ['Presión de trabajo','15 PSI'],
          ['Motor','Diésel 4 cilindros — 90 HP'],
          ['Tren de rodaje','2 ejes con ballestas tipo R20'],
