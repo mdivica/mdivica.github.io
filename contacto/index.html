@@ -145,10 +145,20 @@ document.getElementById('tema').insertAdjacentHTML('beforeend',
    Si algo falla, el visitante siempre tiene el botón de WhatsApp. */
 const AQUI = location.origin + '/contacto/';
 if(new URLSearchParams(location.search).get('enviado') === '1'){
-  const ok = document.getElementById('ok');
-  ok.textContent = '✓ Mensaje enviado. Te respondemos el mismo día.';
-  ok.classList.add('ok');
-  setTimeout(() => ok.scrollIntoView({behavior:'smooth', block:'center'}), 400);
+  /* Confirmación bien visible: botón verde "ENVIADO" + aviso arriba del formulario */
+  const f = document.getElementById('f'), ok = document.getElementById('ok');
+  const btn = f.querySelector('button[type=submit]');
+  btn.textContent = '✓ Enviado'; btn.disabled = true;
+  btn.style.cssText = 'background:#1E8E4F;border-color:#1E8E4F;color:#fff;opacity:1;cursor:default';
+  ok.textContent = '✓ Mensaje enviado. Te respondemos el mismo día.'; ok.classList.add('ok');
+  const aviso = document.createElement('div');
+  aviso.setAttribute('role','status');
+  aviso.style.cssText = 'background:#E8F6EE;border:1px solid #9BD5B3;color:#14653A;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-weight:700;font-size:16px';
+  aviso.textContent = '✓ ¡Mensaje enviado! Lo recibimos y te respondemos el mismo día.';
+  f.insertBefore(aviso, f.firstChild);
+  f.classList.add('on'); f.querySelectorAll('.rev').forEach(e => e.classList.add('on'));
+  setTimeout(() => { btn.disabled = false; btn.removeAttribute('style'); btn.textContent = 'Enviar mensaje'; }, 8000);
+  setTimeout(() => aviso.scrollIntoView({behavior:'smooth', block:'center'}), 400);
 }
 document.getElementById('f').addEventListener('submit', ev=>{
   ev.preventDefault();
