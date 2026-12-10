@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+.fic{display:grid;grid-template-columns:1.08fr .92fr;gap:var(--s5);
+  padding:var(--s6) 0;align-items:start}
+.fic__m{position:sticky;top:110px;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border);background:var(--surface)}
+.fic__m{padding:0}
+/* Galería: la foto grande se muestra COMPLETA (sin recorte) */
+.gal__v{position:relative;background:#EEF0F3;aspect-ratio:4/3}
+.gal__v img{width:100%;height:100%;object-fit:contain;display:block}
+.gal__b{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(27,47,78,.82);color:#fff;font-size:22px;line-height:44px;cursor:pointer;z-index:2}
+.gal__b:hover{background:var(--accent)}
+.gal__b--a{left:12px}.gal__b--s{right:12px}
+.gal__n{position:absolute;bottom:12px;right:12px;background:rgba(27,47,78,.85);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:.08em;padding:4px 9px;border-radius:6px}
+.gal__t{display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:thin}
+.gal__t button{flex:0 0 auto;width:92px;aspect-ratio:3/2;padding:0;border:2px solid transparent;
+  border-radius:8px;overflow:hidden;cursor:pointer;background:#E9EBEE;opacity:.7;transition:opacity .2s,border-color .2s}
+.gal__t button img{width:100%;height:100%;object-fit:cover;display:block}
+.gal__t button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.gal__t button:hover{opacity:1}
+@media(max-width:560px){.gal__t button{width:74px}.gal__b{width:38px;height:38px;line-height:38px;font-size:19px}}
+.fic h1{font-size:clamp(30px,3.9vw,54px);margin:var(--s2) 0}
+.fic__sku{font-size:12px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint)}
+.fic__d{color:var(--muted);font-size:17px;margin-bottom:var(--s4)}
+.fic__acc{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:var(--s4)}
+
+/* Tabla de especificaciones */
+.spec{border-top:2px solid var(--navy)}
+.spec h2{font-size:22px;padding:var(--s3) 0 var(--s2)}
+.spec__f{display:grid;grid-template-columns:minmax(150px,.8fr) 1.2fr;gap:var(--s3);
+  padding:14px 0;border-bottom:1px solid var(--border)}
+.spec__f dt{font-size:12px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);padding-top:3px}
+.spec__f dd{font-size:16px;font-weight:500}
+@media(max-width:980px){.fic{grid-template-columns:1fr;gap:var(--s3);padding:var(--s5) 0}
+  .fic__m{position:static}}
+@media(max-width:560px){.spec__f{grid-template-columns:1fr;gap:4px}}
+
+/* Otros equipos */
+.otros{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+@media(max-width:900px){.otros{grid-template-columns:1fr}}
+.otros .eq{grid-column:auto}
+
+/* Detalles SEO de la ficha */
+.ph .ph__t{font-size:clamp(36px,5.2vw,74px);color:#fff;max-width:18ch;margin-top:0}
+.det{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s5);padding:var(--s5) 0 var(--s6);border-top:1px solid var(--border)}
+.det h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:var(--s2)}
+.det p{color:var(--muted);font-size:16.5px;line-height:1.65;margin-bottom:14px}
+.det ul{list-style:none;padding:0;margin:0 0 var(--s4)}
+.det li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--border);font-size:15.5px}
+.det li::before{content:"";position:absolute;left:3px;top:17px;width:9px;height:9px;background:var(--accent);border-radius:2px}
+.det__t{width:100%;border-collapse:collapse;font-size:15px}
+.det__t th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px 10px 0;vertical-align:top;width:42%}
+.det__t td{padding:10px 0;font-weight:500}
+.det__t tr{border-bottom:1px solid var(--border)}
+.faq details{border-bottom:1px solid var(--border);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--navy)}
+.faq details p{margin:10px 0 0}
+@media(max-width:900px){.det{grid-template-columns:1fr;gap:var(--s3)}}
+</style>
+<title>500 BBL Frac Tank on Running Gear | Manufacturer DIVICA</title>
+<meta name="description" content="500 bbl (21,000 gal) frac tank for oil & gas: fuel, water, acids, gels and drilling fluids. 6" manifold, two 21" manways. 250 bbl also available.">
+<link rel="canonical" href="https://www.mdivica.com/en/frac-tank/">
+<link rel="alternate" hreflang="en" href="https://www.mdivica.com/en/frac-tank/">
+<link rel="alternate" hreflang="es" href="https://www.mdivica.com/frac-tank-500bls/">
+<link rel="alternate" hreflang="x-default" href="https://www.mdivica.com/frac-tank-500bls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIVICA">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_VE">
+<meta property="og:title" content="500 BBL Frac Tank on Running Gear | Manufacturer DIVICA">
+<meta property="og:description" content="500 bbl (21,000 gal) frac tank for oil & gas: fuel, water, acids, gels and drilling fluids. 6" manifold, two 21" manways. 250 bbl also available.">
+<meta property="og:url" content="https://www.mdivica.com/en/frac-tank/">
+<meta property="og:image" content="https://www.mdivica.com/equipos/fotos/frac-tank-500-flota-azul.jpg">
+<link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.mdivica.com/en/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.mdivica.com/en/products/"},{"@type":"ListItem","position":3,"name":"Frac Tank MDFT-DFT","item":"https://www.mdivica.com/en/frac-tank/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a frac tank?","acceptedAnswer":{"@type":"Answer","text":"A mobile storage tank on running gear, used in oil & gas to hold fuel, water, acids, gels and drilling fluids on location."}},{"@type":"Question","name":"What size is the DIVICA frac tank?","acceptedAnswer":{"@type":"Answer","text":"The standard model holds 500 barrels (21,000 US gallons / 79,490 L). A 250-barrel version is also available."}},{"@type":"Question","name":"How is it moved?","acceptedAnswer":{"@type":"Answer","text":"It sits on its own running gear, so any tractor can move it."}},{"@type":"Question","name":"Can it be built to order?","acceptedAnswer":{"@type":"Answer","text":"Yes. We adapt the design to the special requirements of each operation."}}]}</script>
+</head>
+<body>
+
+<header class="ph" style="padding:0">
+  <div class="ph__in" style="padding-top:var(--s5);padding-bottom:var(--s5)">
+    <p class="miga"><a href="/en/">Home</a> › <a href="/en/products/">Products</a> › <span id="migaCat"></span></p>
+    <span class="et" id="phCat"></span>
+    <p class="st ph__t" id="phTitulo">Frac Tank MDFT-DFT</p>
+  </div>
+</header>
+
+<div class="marco">
+  <div class="fic">
+    <div class="fic__m rev">
+      <div class="gal__v">
+        <img id="fImg" src="" alt="">
+        <button class="gal__b gal__b--a" id="gAnt" aria-label="Previous photo">‹</button>
+        <button class="gal__b gal__b--s" id="gSig" aria-label="Next photo">›</button>
+        <span class="gal__n" id="gNum"></span>
+      </div>
+      <div class="gal__t" id="gMin"></div>
+    </div>
+    <div class="rev">
+      <span class="fic__sku" id="fSku"></span>
+      <h1 id="fTitulo">Frac Tank MDFT-DFT</h1>
+      <p class="fic__d" id="fDesc"></p>
+      <div class="fic__acc">
+        <a class="btn btn--sol" id="fWa" href="#" target="_blank" rel="noopener">Request a quote</a>
+        <a class="btn btn--linea" href="/en/contact/">Contact us</a>
+      </div>
+      <div class="spec">
+        <h2>Specifications</h2>
+        <dl id="fSpecs"></dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="marco det" aria-label="Equipment details">
+  <div>
+    <h2>Frac Tank MDFT-DFT: overview</h2>
+      <p>Our standard frac tank holds 500 barrels (21,000 US gal) for safe on-site storage of fuel, water, acids, gels and drilling fluids.</p>
+      <p>Built from certified carbon steel with a long-lasting anti-corrosion coating, DIVICA frac tanks stand up to harsh field conditions. The running gear lets any tractor move them.</p>
+      <p>Discharge through a 6" manifold with three outlets and 4" valves, a 4" fill port, and a drain at the lowest rear point.</p>
+      <p>Custom builds available for special requirements. Designed and built at our plant in Ejido, Mérida, Venezuela, with more than 20 years of experience. Contact us for lead times, delivery and export options.</p>
+    <h2 style="margin-top:var(--s4)">FAQ</h2>
+    <div class="faq">
+      <details><summary>What is a frac tank?</summary><p>A mobile storage tank on running gear, used in oil & gas to hold fuel, water, acids, gels and drilling fluids on location.</p></details>
+      <details><summary>What size is the DIVICA frac tank?</summary><p>The standard model holds 500 barrels (21,000 US gallons / 79,490 L). A 250-barrel version is also available.</p></details>
+      <details><summary>How is it moved?</summary><p>It sits on its own running gear, so any tractor can move it.</p></details>
+      <details><summary>Can it be built to order?</summary><p>Yes. We adapt the design to the special requirements of each operation.</p></details>
+    </div>
+  </div>
+  <div>
+    <h2>Applications</h2>
+    <ul><li>Drilling and completion fluids</li><li>Fuel containment on location</li><li>Industrial water and acids</li><li>Workover and pulling support</li></ul>
+    <h2>What's included</h2>
+    <ul><li>Two 21" manways for inspection and cleaning</li><li>Level gauge</li><li>Running gear for transport</li><li>Heavy-duty anti-corrosion coating</li><li>Optional: 3"×6" flame arrestor and 8" vent valve</li></ul>
+    <h2>Specifications</h2>
+    <table class="det__t"><tr><th>Capacity</th><td>500 bbl (21,000 US gal / 79,490 L) · 250 bbl available</td></tr><tr><th>Material</th><td>Certified ASTM A-36 carbon steel</td></tr><tr><th>Discharge</th><td>6&quot; manifold, 3 outlets with 4&quot; valves</td></tr><tr><th>Fill</th><td>4&quot; port</td></tr><tr><th>Drain</th><td>Lowest rear point</td></tr><tr><th>Manways</th><td>2 × 21&quot;</td></tr><tr><th>Instruments</th><td>Level gauge included</td></tr><tr><th>Transport</th><td>Running gear — any tractor</td></tr><tr><th>Coating</th><td>Heavy-duty anti-corrosion</td></tr></table>
+  </div>
+</section>
+
+<section class="sec marco" style="padding-top:0">
+  <div class="cab rev"><h2>Other equipment</h2></div>
+  <div class="otros" id="otros"></div>
+</section>
+
+<script>window.FICHA_ID=4;</script>
+<script src="/assets/datos.js"></script>
+<script src="/assets/datos-en.js"></script>
+<script src="/assets/comun.js"></script>
+<script>
+const id = window.FICHA_ID || new URLSearchParams(location.search).get('id') || 1;
+const e  = equipoPorId(id);
+const cat = catPorId(e.cat);
+
+document.getElementById('migaCat').textContent = e.name;
+document.getElementById('phCat').textContent   = cat.label;
+document.getElementById('phTitulo').textContent= e.name;
+document.getElementById('fTitulo').textContent = e.name;
+document.getElementById('fSku').textContent    = 'REF. ' + e.sku;
+document.getElementById('fDesc').textContent   = e.desc;
+
+/* Galería con todas las fotos del equipo */
+const FOTOS = fotosDe(e);
+const img = document.getElementById('fImg'), gMin = document.getElementById('gMin');
+let actual = 0;
+gMin.innerHTML = FOTOS.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="View photo '+(k+1)+'"><img src="'+urlFoto(u,300)+'" alt="'+e.name+' — photo '+(k+1)+'" loading="lazy"></button>').join('');
+function verFoto(k){
+  actual = (k + FOTOS.length) % FOTOS.length;
+  img.src = urlFoto(FOTOS[actual], 1600);
+  img.alt = e.name + ' — photo ' + (actual+1) + ' of ' + FOTOS.length + ' — built by DIVICA';
+  document.getElementById('gNum').textContent = (actual+1) + ' / ' + FOTOS.length;
+  gMin.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current', i===actual));
+  const b = gMin.children[actual]; if(b) b.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+gMin.addEventListener('click', ev=>{ const b=ev.target.closest('button'); if(b) verFoto(+b.dataset.k); });
+document.getElementById('gAnt').onclick = ()=>verFoto(actual-1);
+document.getElementById('gSig').onclick = ()=>verFoto(actual+1);
+/* deslizar con el dedo en el teléfono */
+let x0=null; img.parentElement.addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
+img.parentElement.addEventListener('touchend',ev=>{ if(x0===null) return; const d=ev.changedTouches[0].clientX-x0; if(Math.abs(d)>40) verFoto(actual+(d<0?1:-1)); x0=null; });
+if(FOTOS.length < 2){ ['gAnt','gSig','gNum'].forEach(i=>document.getElementById(i).hidden=true); gMin.hidden=true; }
+verFoto(0);
+
+document.getElementById('fWa').href =
+  'https://wa.me/584144614433?text=' +
+  encodeURIComponent('Hi DIVICA, I would like a quote for the ' + e.name + ' (' + e.sku + ').');
+
+document.getElementById('fSpecs').innerHTML = e.specs.map(s =>
+  '<div class="spec__f"><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('');
+
+/* Tres equipos relacionados: primero de la misma categoría */
+const otros = EQUIPOS.filter(x => x.id !== e.id)
+  .sort((a,b) => (b.cat===e.cat) - (a.cat===e.cat))
+  .slice(0,3);
+document.getElementById('otros').innerHTML = otros.map(o =>
+  '<a class="eq rev" href="'+urlEquipo(o.id)+'">'+
+   '<div class="eq__m"><span class="eq__n">'+catPorId(o.cat).label+'</span>'+
+    '<img src="'+urlFoto(o.img,900)+'" alt="'+o.name+'" loading="lazy"></div>'+
+   '<div class="eq__c"><h3>'+o.name+'</h3>'+
+    '<p class="eq__d">'+o.desc.slice(0,100)+'…</p>'+
+    '<span class="eq__v">View details →</span></div></a>').join('');
+
+arrancar('/en/products/', false);
+</script>
+</body>
+</html>
