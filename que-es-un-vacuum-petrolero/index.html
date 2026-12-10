@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¿Qué es un vacuum petrolero? Cómo funciona, partes y usos | DIVICA</title>
-<meta name="description" content="Guía del tanque vacuum petrolero: qué es, cómo funciona la succión y la descarga, sus partes, capacidades (160 y 230 bbl), usos en campo y seguridad. Por DIVICA, fabricante en Venezuela.">
+<meta name="description" content="Guía del tanque vacuum petrolero: qué es, cómo funciona, sus partes, 160 o 230 bbl, diferencia con el alto vacío (guzzler), usos en campo y seguridad. Por DIVICA, fabricante en Venezuela.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,6 +21,10 @@
 .art li{margin-bottom:6px}
 .art figure{margin:var(--s4) 0}
 .art figure img{width:100%;border-radius:var(--r);border:1px solid var(--border)}
+.art .ops{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:var(--s2) 0 var(--s4)}
+.art .ops figure{margin:0}
+.art .ops img{aspect-ratio:4/3;object-fit:cover}
+@media(max-width:600px){.art .ops{grid-template-columns:1fr}}
 .art figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .art .resumen{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
   border-radius:var(--r);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
@@ -73,7 +77,7 @@
  {"@type":"Question","name":"¿Cuántos barriles carga un vacuum?","acceptedAnswer":{"@type":"Answer","text":"Los vacuum DIVICA se fabrican en 160 barriles (25.440 litros) y en 230 barriles. La capacidad se elige según el volumen de trabajo y las vías de acceso a la locación."}},
  {"@type":"Question","name":"¿El vacuum necesita el motor del chuto para funcionar?","acceptedAnswer":{"@type":"Answer","text":"No. El vacuum DIVICA tiene su propio motor diésel que acciona la bomba de vacío, así que trabaja independiente del chuto."}},
  {"@type":"Question","name":"¿A cuánto vienen calibradas las válvulas de seguridad?","acceptedAnswer":{"@type":"Answer","text":"La válvula de seguridad de vacío viene calibrada a −18 inHg y la de presión a 15 psi. No se deben modificar sin autorización técnica."}},
- {"@type":"Question","name":"¿Cuál es la diferencia entre un vacuum y un frac tank?","acceptedAnswer":{"@type":"Answer","text":"El vacuum succiona y transporta: es un semirremolque que va y viene de la locación. El frac tank almacena: es un tanque de 500 barriles que se deja fijo en la locación para guardar fluidos."}}]}
+ {"@type":"Question","name":"¿Cuál es la diferencia entre un tanque vacuum y un alto vacío (guzzler)?","acceptedAnswer":{"@type":"Answer","text":"El tanque vacuum usa una bomba de vacío y es ideal para líquidos y lodos que fluyen. El alto vacío usa un blower de gran caudal de aire, más de diez veces más, que también arrastra sólidos, lodo espeso y material seco. Se descarga abriendo la tapa trasera."}}]}
 </script>
 </head>
 <body>
@@ -108,6 +112,14 @@
     <img src="/equipos/fotos/vacuum-160-operacion.jpg" alt="Vacuum petrolero DIVICA de 160 barriles trabajando en campo" loading="lazy">
     <figcaption>Vacuum DIVICA de 160 barriles en operación.</figcaption>
   </figure>
+
+  <h3>En operación</h3>
+  <div class="ops">
+    <figure><img src="/equipos/fotos/vacuum-en-campo.jpg" alt="Vacuum DIVICA succionando en una planta petrolera" loading="lazy"><figcaption>Succión en planta, con la manguera conectada a la línea.</figcaption></figure>
+    <figure><img src="/equipos/fotos/vacuum-160-nocturno.jpg" alt="Vacuum DIVICA trabajando de noche en locación" loading="lazy"><figcaption>Trabajo nocturno en locación.</figcaption></figure>
+    <figure><img src="/equipos/fotos/vacuum-160-cliente-azul.jpg" alt="Vacuum DIVICA de un cliente en campo" loading="lazy"><figcaption>Unidad de cliente lista para salir a campo.</figcaption></figure>
+    <figure><img src="/equipos/fotos/vacuum-160-trasera.jpg" alt="Válvula trasera de carga y descarga de un vacuum DIVICA" loading="lazy"><figcaption>Válvula trasera de carga y descarga de 4".</figcaption></figure>
+  </div>
 
   <h2 id="como-funciona">Cómo funciona</h2>
   <ol class="pasos">
@@ -149,21 +161,34 @@
     </tbody>
   </table>
 
+  <figure>
+    <img src="/equipos/fotos/vacuum-tablero-control.jpg" alt="Tablero de control digital de un vacuum DIVICA" loading="lazy">
+    <figcaption>Tablero de control: vacuómetro, horas, RPM, presión de aceite y parada de emergencia.</figcaption>
+  </figure>
+
   <h2>¿160 o 230 barriles?</h2>
   <p>El de <strong>160 barriles</strong> es el más usado: es más maniobrable en vías de tierra y locaciones estrechas, y cubre la mayoría de los trabajos de limpieza y recolección. El de <strong>230 barriles</strong> conviene cuando hay mucho volumen que mover y las vías lo permiten, porque reduce el número de viajes.</p>
 
-  <h2>Vacuum y frac tank no son lo mismo</h2>
-  <p>Se confunden porque los dos son tanques para fluidos, pero cumplen funciones distintas:</p>
+  <h2 id="alto-vacio">¿Tanque vacuum o alto vacío?</h2>
+  <p>Los dos succionan con vacío, pero no son el mismo equipo. El <strong>alto vacío</strong>, que en campo también se conoce como <em>guzzler</em> o camión de succión industrial, no usa una bomba de vacío sino un <strong>blower</strong> que mueve muchísimo más aire. Ese caudal arrastra no solo líquidos, sino también lodos espesos, sólidos y material seco. En DIVICA lo fabricamos como el <a href="/alto-vacio-vacflow/">Alto Vacío VAC-FLOW MD</a>.</p>
+  <figure>
+    <img src="/equipos/fotos/alto-vacio-vacflow-md.jpg" alt="Alto vacío VAC-FLOW MD de DIVICA" loading="lazy">
+    <figcaption>Alto Vacío VAC-FLOW MD: blower tri-lobular, doble ciclón y tapa trasera de apertura total.</figcaption>
+  </figure>
   <table>
-    <thead><tr><th></th><th>Vacuum</th><th>Frac tank</th></tr></thead>
+    <thead><tr><th></th><th>Tanque vacuum (MDV-DV)</th><th>Alto vacío (VAC-FLOW MD)</th></tr></thead>
     <tbody>
-      <tr><th>Función</th><td>Succiona, transporta y descarga</td><td>Almacena en la locación</td></tr>
-      <tr><th>Movimiento</th><td>Va y viene, con chuto</td><td>Se deja fijo mientras dura el trabajo</td></tr>
-      <tr><th>Bomba propia</th><td>Sí, de vacío</td><td>No</td></tr>
-      <tr><th>Capacidad DIVICA</th><td>160 y 230 bbl</td><td>500 bbl</td></tr>
+      <tr><th>Genera el vacío con</th><td>Bomba de vacío de 425 CFM</td><td>Blower tri-lobular helicoidal de ≈ 5.000 CFM (4.800 CFM a 27 inHg)</td></tr>
+      <tr><th>Lo que mejor maneja</th><td>Líquidos y lodos que fluyen</td><td>Lodos espesos, sólidos, material seco y particulado, además de líquidos</td></tr>
+      <tr><th>Succión</th><td>Manguera por válvula de 4"</td><td>Doble circuito de succión de 6"</td></tr>
+      <tr><th>Descarga</th><td>Presurizando el tanque o por gravedad, por válvula de 4"</td><td>Tapa trasera de apertura total hidráulica y válvula neumática de 8"</td></tr>
+      <tr><th>Capacidad</th><td>160 bbl (25.440 L) o 230 bbl</td><td>100 bbl (≈ 15.900 L)</td></tr>
+      <tr><th>Potencia</th><td>Motor diésel propio de 90 HP</td><td>250 – 300 HP de accionamiento</td></tr>
+      <tr><th>Filtración</th><td>Filtro primario con ciclón, secundario y de aspiración</td><td>Doble ciclón con filtro final y filtros del blower</td></tr>
+      <tr><th>Trabajo típico</th><td>Recolección de crudo y agua aceitosa, limpieza de pozos, transporte de lodos</td><td>Limpieza de tanques de crudo y separadores, fondos de tanque, derrames con sólidos, limpieza industrial</td></tr>
     </tbody>
   </table>
-  <p>En muchas locaciones trabajan juntos: el vacuum recoge y el <a href="/frac-tank/">frac tank</a> almacena.</p>
+  <p><strong>¿Cuál elegir?</strong> Si lo que mueves es sobre todo líquido o lodo que fluye, el tanque vacuum es el equipo de todos los días: más capacidad por viaje y más sencillo de operar. Si tienes que sacar sólidos, lodo pesado o material seco, como fondos de tanque o arena, necesitas el caudal de aire de un alto vacío.</p>
 
   <h2>Seguridad y buen uso</h2>
   <ul>
@@ -191,7 +216,7 @@
     <details><summary>¿Cuántos barriles carga un vacuum?</summary><p>Los vacuum DIVICA se fabrican en 160 barriles (25.440 litros) y en 230 barriles. La capacidad se elige según el volumen de trabajo y las vías de acceso a la locación.</p></details>
     <details><summary>¿El vacuum necesita el motor del chuto para funcionar?</summary><p>No. El vacuum DIVICA tiene su propio motor diésel que acciona la bomba de vacío, así que trabaja independiente del chuto.</p></details>
     <details><summary>¿A cuánto vienen calibradas las válvulas de seguridad?</summary><p>La válvula de seguridad de vacío viene calibrada a −18 inHg y la de presión a 15 psi. No se deben modificar sin autorización técnica.</p></details>
-    <details><summary>¿Cuál es la diferencia entre un vacuum y un frac tank?</summary><p>El vacuum succiona y transporta: es un semirremolque que va y viene de la locación. El frac tank almacena: es un tanque de 500 barriles que se deja fijo en la locación para guardar fluidos.</p></details>
+    <details><summary>¿Cuál es la diferencia entre un tanque vacuum y un alto vacío (guzzler)?</summary><p>El tanque vacuum usa una bomba de vacío y es ideal para líquidos y lodos que fluyen. El alto vacío usa un blower de gran caudal de aire, más de diez veces más, que también arrastra sólidos, lodo espeso y material seco. Se descarga abriendo la tapa trasera.</p></details>
   </div>
 
   <div class="cta">
