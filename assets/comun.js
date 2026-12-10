@@ -10,6 +10,12 @@ const WA = 'https://wa.me/584144614433';
 const LOGO = '/equipos/nuevo/logo-divica.png';
 
 /* ── Idioma: las páginas en inglés viven en /en/ ── */
+const BANDERA_VE = '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#FFCC00"/><rect y="6.67" width="30" height="6.67" fill="#00247D"/><rect y="13.33" width="30" height="6.67" fill="#CF142B"/>' +
+  [[9.2,11.6],[10.4,9.6],[12.2,8.2],[14.1,7.6],[15.9,7.6],[17.8,8.2],[19.6,9.6],[20.8,11.6]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r=".65" fill="#fff"/>').join('') + '</svg>';
+const BANDERA_US = '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/>' +
+  [1,3,5,7,9,11].map(i=>'<rect y="'+(i*20/13)+'" width="30" height="'+(20/13)+'" fill="#fff"/>').join('') +
+  '<rect width="12" height="10.77" fill="#3C3B6E"/>' +
+  [[2,2],[5,2],[8,2],[3.5,4.5],[6.5,4.5],[9.5,4.5],[2,7],[5,7],[8,7],[3.5,9.3],[6.5,9.3]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r=".55" fill="#fff"/>').join('') + '</svg>';
 const EN = location.pathname.indexOf('/en/') === 0;
 const PAR_IDIOMA = [
   ['/', '/en/'], ['/productos-divica/', '/en/products/'], ['/tanque-vacuum/', '/en/vacuum-tank-trailer/'],
@@ -71,7 +77,10 @@ function montarCabecera(activa){
     '<nav class="nav"><div class="nav__in">' +
       '<a class="logo" href="'+T.inicio+'"><img src="'+LOGO+'" alt="Multiservicios DIVICA, C.A."></a>' +
       '<div class="nav__links">' + enlaces + '</div>' +
-      '<a class="nav__idioma" href="'+otroIdioma()+'" hreflang="'+(EN?'es':'en')+'" title="'+T.idiomaT+'">'+T.idioma+'</a>' +
+      '<div class="idiomas" role="group" aria-label="Idioma / Language">' +
+        '<a href="'+(EN?otroIdioma():location.pathname)+'" hreflang="es" lang="es"'+(EN?'':' class="on" aria-current="true"')+'>'+BANDERA_VE+'<span class="id__l">ESPAÑOL</span><span class="id__c">ES</span></a>' +
+        '<a href="'+(EN?location.pathname:otroIdioma())+'" hreflang="en" lang="en"'+(EN?' class="on" aria-current="true"':'')+'>'+BANDERA_US+'<span class="id__l">ENGLISH</span><span class="id__c">EN</span></a>' +
+      '</div>' +
       '<a class="nav__cta" href="'+T.contacto+'">'+T.cotizar+'</a>' +
       '<button class="nav__menu" type="button" aria-label="'+T.menuA+'" aria-expanded="false"><span></span><span></span><span></span></button>' +
     '</div></nav>');
@@ -204,8 +213,14 @@ function botonWhatsApp(){
     '.wa-flot:hover span{max-width:220px;padding-right:6px}' +
     '@media(min-width:1041px){.wa-flot span{max-width:220px;padding-right:6px}}' +
     '@media(max-width:600px){.wa-flot{left:14px;bottom:14px;height:54px;padding:0 12px}}' +
-    '.nav__idioma{font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--navy,#1b2b44);border:2px solid currentColor;border-radius:8px;padding:6px 9px;margin-right:10px;text-decoration:none;line-height:1}' +
-    '.nav__idioma:hover{color:var(--accent)}';
+    '.idiomas{display:flex;gap:4px;margin:0 12px 0 auto;padding:3px;border:1px solid #D9DDE3;border-radius:10px;background:#fff}' +
+    '.idiomas a{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:7px;font-weight:800;font-size:13px;letter-spacing:.05em;color:#5B6573;text-decoration:none;line-height:1;white-space:nowrap}' +
+    '.idiomas a.on{background:var(--navy,#1b2b44);color:#fff}' +
+    '.idiomas a:not(.on):hover{color:var(--accent)}' +
+    '.idiomas .flag{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}' +
+    '.idiomas .id__c{display:none}' +
+    '@media(max-width:1200px){.idiomas .id__l{display:none}.idiomas .id__c{display:inline}}' +
+    '@media(max-width:480px){.idiomas{margin-right:8px}.idiomas a{padding:6px 6px;gap:5px}.idiomas .id__c{display:none}}';
   document.head.appendChild(st);
 }
 
