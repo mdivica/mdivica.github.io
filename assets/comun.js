@@ -7,12 +7,47 @@
 const SS = 'https://images.squarespace-cdn.com/content/v1/677fe2dd9524f212e1de1b20/';
 const WA = 'https://wa.me/584144614433';
 
-const LOGO = '/equipos/nuevo/logo-divica.png';   /* versión sin fondo gris (antes el PNG de Squarespace traía fondo) */
+const LOGO = '/equipos/nuevo/logo-divica.png';
+
+/* ── Idioma: las páginas en inglés viven en /en/ ── */
+const EN = location.pathname.indexOf('/en/') === 0;
+const PAR_IDIOMA = [
+  ['/', '/en/'], ['/productos-divica/', '/en/products/'], ['/tanque-vacuum/', '/en/vacuum-tank-trailer/'],
+  ['/frac-tank-500bls/', '/en/frac-tank/'], ['/low-boy-cargapesada/', '/en/lowboy-trailer/'],
+  ['/remolque-plataforma/', '/en/flatbed-trailer/'], ['/cisterna-material-granel/', '/en/pneumatic-bulk-tanker/'],
+  ['/quienes-somos/', '/en/about-us/'], ['/contacto/', '/en/contact/']
+];
+function otroIdioma(){
+  const p = location.pathname;
+  for(const [es, en] of PAR_IDIOMA){ if(EN && p === en) return es; if(!EN && p === es) return en; }
+  return EN ? '/' : '/en/';
+}
+const T = EN ? {
+  top: 'Built in Venezuela · Direct from the manufacturer ·', cotizar: 'Get a quote', inicio: '/en/', contacto: '/en/contact/',
+  idioma: 'ES', idiomaT: 'Ver en español', menuA: 'Open menu', menuC: 'Close menu',
+  marcas: 'We build with components from', finT: 'We build solutions',
+  finP: 'Questions, quotes or partnerships — talk directly with our engineering team.',
+  wa: 'Quote on WhatsApp', llamar: 'Call now', waAria: 'Message us on WhatsApp',
+  waBase: 'Hi DIVICA, I would like information about your equipment.', waEq: 'Hi DIVICA, I would like a quote for the ',
+  dir: 'Av. Centenario, Sector San Onofre, Galpón #1 · Ejido 5111, Mérida, Venezuela'
+} : {
+  top: 'Entrega en toda Venezuela · Fabricante directo — sin intermediarios ·', cotizar: 'Cotizar', inicio: '/', contacto: '/contacto/',
+  idioma: 'EN', idiomaT: 'View in English', menuA: 'Abrir menú', menuC: 'Cerrar menú',
+  marcas: 'Trabajamos con componentes de', finT: 'Fabricamos soluciones',
+  finP: 'Si tienes preguntas, necesitas más información sobre nuestros productos o servicios, o deseas trabajar con nosotros, no dudes en ponerte en contacto.',
+  wa: 'Cotizar por WhatsApp', llamar: 'Llamar ahora', waAria: 'Escríbenos por WhatsApp',
+  waBase: 'Hola DIVICA, necesito información sobre sus equipos.', waEq: 'Hola DIVICA, quiero cotizar el ',
+  dir: 'Av. Centenario, Sector San Onofre, Galpón #1 · Ejido 5111, Mérida, Venezuela'
+};   /* versión sin fondo gris (antes el PNG de Squarespace traía fondo) */
 
 /* El mismo menú que tiene tu sitio hoy, en el mismo orden.
    Soporte NO va aquí: esa página se llega solo por el QR del
    panel de control del equipo, no desde la web. */
-const PAGINAS = [
+const PAGINAS = EN ? [
+  ['/en/about-us/', 'About DIVICA'],
+  ['/en/products/', 'Products'],
+  ['/en/contact/', 'Contact']
+] : [
   ['/quienes-somos/', 'DIVICA'],
   ['/productos-divica/',  'Productos'],
   ['/partes-componentes/',   'Partes y componentes'],
@@ -27,17 +62,18 @@ function montarCabecera(activa){
 
   document.body.insertAdjacentHTML('afterbegin',
     '<div class="top"><div class="top__in">' +
-      '<span>Entrega en toda Venezuela · Fabricante directo — sin intermediarios ·</span>' +
+      '<span>'+T.top+'</span>' +
       '<a href="tel:+584144614433">+58 414-461-4433</a><span>/</span>' +
       '<a href="tel:+584149451507">+58 414-945-1507</a><span>·</span>' +
       '<a href="mailto:ndiaz@mdivica.com">ndiaz@mdivica.com</a><span>/</span>' +
       '<a href="mailto:operaciones@mdivica.com">operaciones@mdivica.com</a>' +
     '</div></div>' +
     '<nav class="nav"><div class="nav__in">' +
-      '<a class="logo" href="/"><img src="'+LOGO+'" alt="Multiservicios DIVICA, C.A."></a>' +
+      '<a class="logo" href="'+T.inicio+'"><img src="'+LOGO+'" alt="Multiservicios DIVICA, C.A."></a>' +
       '<div class="nav__links">' + enlaces + '</div>' +
-      '<a class="nav__cta" href="/contacto/">Cotizar</a>' +
-      '<button class="nav__menu" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      '<a class="nav__idioma" href="'+otroIdioma()+'" hreflang="'+(EN?'es':'en')+'" title="'+T.idiomaT+'">'+T.idioma+'</a>' +
+      '<a class="nav__cta" href="'+T.contacto+'">'+T.cotizar+'</a>' +
+      '<button class="nav__menu" type="button" aria-label="'+T.menuA+'" aria-expanded="false"><span></span><span></span><span></span></button>' +
     '</div></nav>');
 }
 
@@ -55,7 +91,7 @@ const MARCAS = [
 
 function montarPie(conMarcas){
   const marcas = conMarcas
-    ? '<section class="mrc"><span class="t">Trabajamos con componentes de</span>' +
+    ? '<section class="mrc"><span class="t">'+T.marcas+'</span>' +
       '<div class="pista">' +
       MARCAS.concat(MARCAS).map(m =>
         '<img src="'+SS+m+'?format=300w" alt="" loading="lazy">').join('') +
@@ -66,11 +102,11 @@ function montarPie(conMarcas){
 
   document.body.insertAdjacentHTML('beforeend', marcas +
     '<section class="fin">' +
-      '<h2 class="rev">Fabricamos soluciones</h2>' +
-      '<p class="rev">Si tienes preguntas, necesitas más información sobre nuestros productos o servicios, o deseas trabajar con nosotros, no dudes en ponerte en contacto.</p>' +
+      '<h2 class="rev">'+T.finT+'</h2>' +
+      '<p class="rev">'+T.finP+'</p>' +
       '<div class="fin__b rev">' +
-        '<a class="btn btn--sol" href="'+WA+'" target="_blank" rel="noopener">Cotizar por WhatsApp</a>' +
-        '<a class="btn btn--claro" href="tel:+584149451507">Llamar ahora</a>' +
+        '<a class="btn btn--sol" href="'+WA+'" target="_blank" rel="noopener">'+T.wa+'</a>' +
+        '<a class="btn btn--claro" href="tel:+584149451507">'+T.llamar+'</a>' +
       '</div>' +
     '</section>' +
     '<footer class="pie">' +
@@ -117,7 +153,7 @@ function arrancar(activa, conMarcas){
 function menuMovil(){
   const b = document.querySelector('.nav__menu'); if(!b) return;
   const poner = abierto => { document.body.classList.toggle('menu-abierto', abierto);
-    b.setAttribute('aria-expanded', abierto); b.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú'); };
+    b.setAttribute('aria-expanded', abierto); b.setAttribute('aria-label', abierto ? T.menuC : T.menuA); };
   b.addEventListener('click', () => poner(!document.body.classList.contains('menu-abierto')));
   document.querySelectorAll('.nav__links a').forEach(a => a.addEventListener('click', () => poner(false)));
   addEventListener('keydown', e => { if(e.key === 'Escape') poner(false); });
@@ -144,22 +180,22 @@ function servicios(){
 /* ── Botón flotante de WhatsApp (abajo a la izquierda; el chat va a la derecha) ──
    El mensaje cambia según la página: en una ficha ya menciona el equipo. */
 function botonWhatsApp(){
-  let msg = 'Hola DIVICA, necesito información sobre sus equipos.';
+  let msg = T.waBase;
   try{
     if(window.FICHA_ID && typeof equipoPorId === 'function'){
       const e = equipoPorId(window.FICHA_ID);
-      msg = 'Hola DIVICA, quiero cotizar el ' + e.name + (e.sku ? ' (' + e.sku + ')' : '') + '.';
-    } else if(/partes-componentes/.test(location.pathname)){
+      msg = T.waEq + e.name + (e.sku ? ' (' + e.sku + ')' : '') + '.';
+    } else if(!EN && /partes-componentes/.test(location.pathname)){
       msg = 'Hola DIVICA, necesito información sobre partes y repuestos.';
-    } else if(/asistencia-tecnica/.test(location.pathname)){
+    } else if(!EN && /asistencia-tecnica/.test(location.pathname)){
       msg = 'Hola DIVICA, necesito asistencia técnica para mi equipo.';
     }
   }catch(e){}
   const a = document.createElement('a');
   a.className = 'wa-flot'; a.target = '_blank'; a.rel = 'noopener';
   a.href = WA + '?text=' + encodeURIComponent(msg);
-  a.setAttribute('aria-label', 'Escríbenos por WhatsApp');
-  a.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span>Cotizar por WhatsApp</span>';
+  a.setAttribute('aria-label', T.waAria);
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span>'+T.wa+'</span>';
   document.body.appendChild(a);
   const st = document.createElement('style');
   st.textContent = '.wa-flot{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;height:56px;padding:0 13px;border-radius:30px;background:#25D366;color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}' +
@@ -167,7 +203,9 @@ function botonWhatsApp(){
     '.wa-flot span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s}' +
     '.wa-flot:hover span{max-width:220px;padding-right:6px}' +
     '@media(min-width:1041px){.wa-flot span{max-width:220px;padding-right:6px}}' +
-    '@media(max-width:600px){.wa-flot{left:14px;bottom:14px;height:54px;padding:0 12px}}';
+    '@media(max-width:600px){.wa-flot{left:14px;bottom:14px;height:54px;padding:0 12px}}' +
+    '.nav__idioma{font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--navy,#1b2b44);border:2px solid currentColor;border-radius:8px;padding:6px 9px;margin-right:10px;text-decoration:none;line-height:1}' +
+    '.nav__idioma:hover{color:var(--accent)}';
   document.head.appendChild(st);
 }
 
