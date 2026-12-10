@@ -219,6 +219,7 @@ function botonWhatsApp(){
     '.idiomas a:not(.on):hover{color:var(--accent)}' +
     '.idiomas .flag{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}' +
     '.idiomas .id__c{display:none}' +
+    '.nav__cta{white-space:nowrap}' +
     '@media(min-width:1041px) and (max-width:1320px){.idiomas .id__l{display:none}.idiomas .id__c{display:inline}}' +
     '@media(max-width:600px){.idiomas .id__l{display:none}.idiomas .id__c{display:inline}.idiomas{margin-right:8px}.idiomas a{padding:6px 7px;gap:5px}}';
   document.head.appendChild(st);
