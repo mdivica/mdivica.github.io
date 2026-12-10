@@ -228,7 +228,7 @@
 <script src="/assets/comun.js"></script>
 <script>
 /* Seis destacados, en retícula editorial: 4+2 / 2+4 / 3+3 */
-const DEST=[[1,''],[4,''],[6,''],[9,''],[7,''],[11,'']]; /* 3 por fila, todas iguales */
+const DEST=[[1,''],[4,''],[6,''],[9,''],[7,''],[2,'']]; /* 3 por fila, todas iguales */
 document.getElementById('eqs').innerHTML = DEST.map(([id,c],i)=>{
   const e = equipoPorId(id);
   return '<a class="eq '+c+' rev" href="'+urlEquipo(e.id)+'">'+
