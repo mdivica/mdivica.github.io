@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+.wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--s5);padding:var(--s6) 0;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr;gap:var(--s4);padding:var(--s5) 0}}
+
+/* Vías de contacto */
+.vias{display:grid;gap:var(--s2)}
+.via{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:var(--s3);display:grid;grid-template-columns:auto 1fr;gap:var(--s3);
+  align-items:start;transition:all var(--tr)}
+a.via:hover{border-color:var(--accent);box-shadow:0 10px 26px rgba(27,47,78,.1)}
+.via__n{font-family:'Saira Stencil One',sans-serif;font-size:20px;color:var(--accent);line-height:1.2}
+.via h3{font-size:19px;margin-bottom:5px}
+.via p{color:var(--muted);font-size:15px;line-height:1.55}
+
+/* Formulario */
+.form{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:var(--s4)}
+.form h2{font-size:30px;margin-bottom:8px}
+.form .nota{color:var(--muted);font-size:14.5px;margin-bottom:var(--s3)}
+.campo{margin-bottom:var(--s2)}
+.campo label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.campo input,.campo select,.campo textarea{width:100%;padding:13px 14px;
+  border:1px solid var(--border);border-radius:8px;font-family:'Barlow',sans-serif;
+  font-size:15.5px;background:var(--bg);color:var(--text);transition:border-color var(--tr)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  outline:none;border-color:var(--accent);background:var(--surface)}
+.campo textarea{resize:vertical;min-height:120px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+@media(max-width:560px){.dos{grid-template-columns:1fr;gap:0}}
+.form .btn{width:100%;margin-top:var(--s2)}
+.aviso{margin-top:var(--s2);padding:13px 16px;border-radius:8px;font-size:14.5px;display:none}
+.aviso.ok{display:block;background:#E8F5EC;color:#1B5E36;border:1px solid #BFE3CC}
+.miel{position:absolute;left:-9999px}
+
+/* Mapa */
+.mapa{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);
+  box-shadow:0 10px 30px rgba(27,47,78,.1);margin-bottom:var(--s6)}
+.mapa iframe{width:100%;height:380px;display:block;border:0}
+@media(max-width:768px){.mapa iframe{height:260px}}
+</style>
+<title>Contact DIVICA | Request a Quote</title>
+<meta name="description" content="Talk directly with the manufacturer: WhatsApp, phone and email. Plant in Ejido, Mérida, Venezuela. Field support available 24/7 for emergencies.">
+<link rel="canonical" href="https://www.mdivica.com/en/contact/">
+<link rel="alternate" hreflang="en" href="https://www.mdivica.com/en/contact/">
+<link rel="alternate" hreflang="es" href="https://www.mdivica.com/contacto/">
+<link rel="alternate" hreflang="x-default" href="https://www.mdivica.com/contacto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIVICA">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_VE">
+<meta property="og:title" content="Contact DIVICA | Request a Quote">
+<meta property="og:description" content="Talk directly with the manufacturer: WhatsApp, phone and email. Plant in Ejido, Mérida, Venezuela. Field support available 24/7 for emergencies.">
+<meta property="og:url" content="https://www.mdivica.com/en/contact/">
+<meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-160-gris-montana.jpg">
+<link rel="icon" type="image/png" href="/equipos/nuevo/logo-divica.png">
+
+</head>
+<body>
+
+<header class="ph">
+  <div class="ph__bg"><img src="/equipos/fotos/vacuum-160-gris-montana.jpg" alt=""></div>
+  <div class="ph__in">
+    <p class="miga"><a href="/en/">Home</a> › Contact</p>
+    <span class="et">Talk directly with the manufacturer</span>
+    <h1>Contact us</h1>
+    <p>Questions, quotes or a project in mind? Send us a message and our team will get back to you.</p>
+  </div>
+</header>
+
+<div class="marco">
+  <div class="wrap">
+
+    <div class="vias rev">
+      <a class="via" href="https://wa.me/584144614433?text=Hi+DIVICA%2C+I+would+like+more+information." target="_blank" rel="noopener">
+        <span class="via__n">01</span>
+        <div><h3>WhatsApp — fastest reply</h3>
+        <p>+58 414-461-4433 · +58 414-945-1507<br>Tap to message us</p></div>
+      </a>
+      <a class="via" href="tel:+584144614433">
+        <span class="via__n">02</span>
+        <div><h3>Phone</h3><p>+58 414-461-4433<br>+58 414-945-1507</p></div>
+      </a>
+      <a class="via" href="mailto:ndiaz@mdivica.com">
+        <span class="via__n">03</span>
+        <div><h3>Email</h3><p>ndiaz@mdivica.com<br>operaciones@mdivica.com<br>mdivica@hotmail.com</p></div>
+      </a>
+      <div class="via">
+        <span class="via__n">04</span>
+        <div><h3>Plant and offices</h3>
+        <p>Av. Centenario, Sector San Onofre, Galpón #1<br>Ejido 5111, Mérida, Venezuela</p></div>
+      </div>
+      <div class="via">
+        <span class="via__n">05</span>
+        <div><h3>Technical support</h3>
+        <p>Field support in Venezuela and abroad. 24/7 for emergencies.</p></div>
+      </div>
+    </div>
+
+    <form class="form rev" id="f">
+      <h2>Send us a message</h2>
+      <p class="nota">We reply the same business day. Fields marked * are required.</p>
+
+      <div class="dos">
+        <div class="campo"><label for="n">Name *</label><input id="n" required></div>
+        <div class="campo"><label for="emp">Company</label><input id="emp"></div>
+      </div>
+      <div class="dos">
+        <div class="campo"><label for="tel">Phone / WhatsApp *</label><input id="tel" required></div>
+        <div class="campo"><label for="mail">Email *</label><input id="mail" type="email" required></div>
+      </div>
+      <div class="campo"><label for="tema">What are you interested in? *</label>
+        <select id="tema" required><option value="">Choose one…</option></select></div>
+      <div class="campo"><label for="msj">Message *</label>
+        <textarea id="msj" required placeholder="Tell us what you need to haul, store or vacuum."></textarea></div>
+
+      <input class="miel" id="miel" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--sol" type="submit">Send message</button>
+      <p class="aviso" id="ok" role="status"></p>
+    </form>
+
+  </div>
+
+  <div class="mapa rev">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.234!2d-71.2679!3d8.5256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e64631762b6d5d7%3A0x973d79d0aa7df6c2!2sMultiservicios%20DIVICA%2C%20C.A!5e0!3m2!1ses!2sve!4v1"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="DIVICA location in Ejido, Mérida"></iframe>
+  </div>
+</div>
+
+<script src="/assets/datos.js"></script>
+<script src="/assets/comun.js"></script>
+<script>
+const TEMAS=['Vacuum tank trailer','Frac tank','Lowboy trailer','Flatbed trailer (tandem / tri-axle)',
+ 'Tanker (dry bulk or fuel)','Custom build','Parts and spares',
+ 'Maintenance / technical service','Other'];
+document.getElementById('tema').insertAdjacentHTML('beforeend',
+  TEMAS.map(t=>'<option>'+t+'</option>').join(''));
+
+/* Envío del formulario (servicio FormSubmit): llega a ndiaz@mdivica.com con copia a operaciones@mdivica.com.
+   Se usa el envío clásico (la página va a FormSubmit y vuelve aquí con ?enviado=1), que es el más confiable.
+   Si algo falla, el visitante siempre tiene el botón de WhatsApp. */
+const AQUI = location.origin + '/en/contact/';
+if(new URLSearchParams(location.search).get('enviado') === '1'){
+  /* Confirmación bien visible: botón verde "ENVIADO" + aviso arriba del formulario */
+  const f = document.getElementById('f'), ok = document.getElementById('ok');
+  const btn = f.querySelector('button[type=submit]');
+  btn.textContent = '✓ Sent'; btn.disabled = true;
+  btn.style.cssText = 'background:#1E8E4F;border-color:#1E8E4F;color:#fff;opacity:1;cursor:default';
+  ok.textContent = '✓ Message sent. We reply the same business day.'; ok.classList.add('ok');
+  const aviso = document.createElement('div');
+  aviso.setAttribute('role','status');
+  aviso.style.cssText = 'background:#E8F6EE;border:1px solid #9BD5B3;color:#14653A;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-weight:700;font-size:16px';
+  aviso.textContent = '✓ Message sent! We got it and will reply the same business day.';
+  f.insertBefore(aviso, f.firstChild);
+  f.classList.add('on'); f.querySelectorAll('.rev').forEach(e => e.classList.add('on'));
+  setTimeout(() => { btn.disabled = false; btn.removeAttribute('style'); btn.textContent = 'Send message'; }, 8000);
+  setTimeout(() => aviso.scrollIntoView({behavior:'smooth', block:'center'}), 400);
+}
+document.getElementById('f').addEventListener('submit', ev=>{
+  ev.preventDefault();
+  if(document.getElementById('miel').value) return;   /* trampa anti-bots */
+  const v = id => document.getElementById(id).value.trim();
+  const datos = {
+    '_subject': '🔔 Nuevo contacto EN INGLÉS desde mdivica.com/en — ' + v('tema'),
+    '_template': 'table', '_captcha': 'false',
+    '_cc': 'operaciones@mdivica.com',
+    '_next': AQUI + '?enviado=1#f',
+    '_replyto': v('mail'),
+    'Nombre': v('n'), 'Empresa': v('emp') || '—', 'Teléfono / WhatsApp': v('tel'),
+    'Correo': v('mail'), 'Interés': v('tema'), 'Mensaje': v('msj')
+  };
+  const envio = document.createElement('form');
+  envio.method = 'POST'; envio.action = 'https://formsubmit.co/ndiaz@mdivica.com'; envio.style.display = 'none';
+  for(const [k, val] of Object.entries(datos)){
+    const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = val; envio.appendChild(i);
+  }
+  document.body.appendChild(envio);
+  const btn = ev.target.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+  envio.submit();
+});
+
+arrancar('/en/contact/', false);
+</script>
+</body>
+</html>
