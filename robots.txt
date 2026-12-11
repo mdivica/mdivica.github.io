@@ -1,3 +1,13 @@
 User-agent: *
 Allow: /
+
+# Piezas informativas con texto: que Google no las use como miniatura en el buscador
+User-agent: Googlebot-Image
+Disallow: /equipos/fotos/vacuum-160-seguridad.jpg
+Disallow: /equipos/fotos/vacuum-160-manejo-lodos.jpg
+Disallow: /equipos/fotos/vacuum-160-aplicaciones-campo.jpg
+Disallow: /equipos/fotos/vacflow-limpieza-tanques.jpg
+Disallow: /equipos/fotos/vacflow-recuperacion-derrames.jpg
+Allow: /
+
 Sitemap: https://www.mdivica.com/sitemap.xml
