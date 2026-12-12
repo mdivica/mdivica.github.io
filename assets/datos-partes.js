@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    DIVICA — Datos de la tienda de partes
    Extraídos de mdivica.github.io/partes
-   11 categorías · 31 repuestos
+   11 categorías · 32 repuestos
 ══════════════════════════════════════════════════════════════ */
 
 const BANNER_PARTES = {
@@ -36,6 +36,12 @@ const PARTES = [
   img:'https://store.pikrite.com/cdn/shop/files/Pik-Rite-RV360-Image1_7dd1893b-1db1-4d7c-a032-7dcc13303a87_1200x.jpg?v=1715822116',
   compat:['Tanque vacuum 160 bls','Tanque vacuum 230 bls'],
   specs:[['Marca','JUROP'],['Modelo','RV360'],['Tipo','Bomba de vacío']]},
+
+ {id:35,cat:'bombas',sku:'DVB-JRP420-003',name:'JUROP LC420',sub:'Bomba de vacío',
+  desc:'Bomba de vacío italiana JUROP modelo LC 420. Diseñada para unidades vacuum, ofrece alto caudal con bajo mantenimiento gracias a su construcción de paletas deslizantes.',
+  img:'https://store.pikrite.com/cdn/shop/files/JUROP_LC420-Vacuum-Pump-2-Image_1024x.jpg?v=1774543348',
+  compat:['Tanque vacuum'],
+  specs:[['Marca','JUROP'],['Modelo','LC420'],['Tipo','Bomba rotativa de paletas'],['Caudal','425 CFM'],['Vacío máximo','−0,85 bar / −25 inHg']]},
 
  {id:3,cat:'motor',sku:'DVM-DSL-003',name:'Motor diésel',sub:'ISUZU, DEUTZ, VM MOTORI',
   desc:'Motor diésel para accionar la bomba de vacío de forma independiente mediante acople directo, con correas o croche.',
