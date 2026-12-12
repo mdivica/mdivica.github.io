@@ -29,7 +29,7 @@ function otroIdioma(){
   return EN ? '/' : '/en/';
 }
 const T = EN ? {
-  top: 'Built in Venezuela · Direct from the manufacturer ·', cotizar: 'Get a quote', inicio: '/en/', contacto: '/en/contact/',
+  top: 'We build solutions for heavy haul, oil & gas and environmental services ·', cotizar: 'Get a quote', inicio: '/en/', contacto: '/en/contact/',
   idioma: 'ES', idiomaT: 'Ver en español', menuA: 'Open menu', menuC: 'Close menu',
   marcas: 'We build with components from', finT: 'We build solutions',
   finP: 'Questions, quotes or partnerships — talk directly with our engineering team.',
@@ -37,7 +37,7 @@ const T = EN ? {
   waBase: 'Hi DIVICA, I would like information about your equipment.', waEq: 'Hi DIVICA, I would like a quote for the ',
   dir: 'Av. Centenario, Sector San Onofre, Galpón #1 · Ejido 5111, Mérida, Venezuela'
 } : {
-  top: 'Entrega en toda Venezuela · Fabricante directo — sin intermediarios ·', cotizar: 'Cotizar', inicio: '/', contacto: '/contacto/',
+  top: 'Fabricamos soluciones para el transporte de carga, Oil & Gas y gestión ambiental ·', cotizar: 'Cotizar', inicio: '/', contacto: '/contacto/',
   idioma: 'EN', idiomaT: 'View in English', menuA: 'Abrir menú', menuC: 'Cerrar menú',
   marcas: 'Trabajamos con componentes de', finT: 'Fabricamos soluciones',
   finP: 'Si tienes preguntas, necesitas más información sobre nuestros productos o servicios, o deseas trabajar con nosotros, no dudes en ponerte en contacto.',
