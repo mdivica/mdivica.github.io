@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   DIVICA — English catalog data (US / Canada)
+   DIVICA — English catalog data (Venezuela, served in English)
    Loads AFTER /assets/datos.js and replaces the Spanish text.
    Photos, SKUs and IDs keep coming from datos.js, so galleries
    stay in sync with the Spanish site.
