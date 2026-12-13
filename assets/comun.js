@@ -21,7 +21,8 @@ const PAR_IDIOMA = [
   ['/', '/en/'], ['/productos-divica/', '/en/products/'], ['/tanque-vacuum/', '/en/vacuum-tank-trailer/'],
   ['/frac-tank-500bls/', '/en/frac-tank/'], ['/low-boy-cargapesada/', '/en/lowboy-trailer/'],
   ['/remolque-plataforma/', '/en/flatbed-trailer/'], ['/cisterna-material-granel/', '/en/pneumatic-bulk-tanker/'],
-  ['/quienes-somos/', '/en/about-us/'], ['/contacto/', '/en/contact/']
+  ['/quienes-somos/', '/en/about-us/'], ['/contacto/', '/en/contact/'],
+  ['/que-es-un-vacuum-petrolero/', '/en/what-is-a-vacuum-truck/']
 ];
 function otroIdioma(){
   const p = location.pathname;
