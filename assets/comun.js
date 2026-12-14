@@ -22,7 +22,8 @@ const PAR_IDIOMA = [
   ['/frac-tank-500bls/', '/en/frac-tank/'], ['/low-boy-cargapesada/', '/en/lowboy-trailer/'],
   ['/remolque-plataforma/', '/en/flatbed-trailer/'], ['/cisterna-material-granel/', '/en/pneumatic-bulk-tanker/'],
   ['/quienes-somos/', '/en/about-us/'], ['/contacto/', '/en/contact/'],
-  ['/que-es-un-vacuum-petrolero/', '/en/what-is-a-vacuum-truck/']
+  ['/que-es-un-vacuum-petrolero/', '/en/what-is-a-vacuum-truck/'],
+  ['/partes-componentes/', '/en/parts-and-components/']
 ];
 function otroIdioma(){
   const p = location.pathname;
@@ -53,6 +54,7 @@ const T = EN ? {
 const PAGINAS = EN ? [
   ['/en/about-us/', 'About DIVICA'],
   ['/en/products/', 'Products'],
+  ['/en/parts-and-components/', 'Parts'],
   ['/en/contact/', 'Contact']
 ] : [
   ['/quienes-somos/', 'DIVICA'],
@@ -195,6 +197,8 @@ function botonWhatsApp(){
     if(window.FICHA_ID && typeof equipoPorId === 'function'){
       const e = equipoPorId(window.FICHA_ID);
       msg = T.waEq + e.name + (e.sku ? ' (' + e.sku + ')' : '') + '.';
+    } else if(EN && /parts-and-components/.test(location.pathname)){
+      msg = 'Hi DIVICA, I need information about spare parts.';
     } else if(!EN && /partes-componentes/.test(location.pathname)){
       msg = 'Hola DIVICA, necesito información sobre partes y repuestos.';
     } else if(!EN && /asistencia-tecnica/.test(location.pathname)){
