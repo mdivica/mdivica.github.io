@@ -266,3 +266,8 @@ body.menu-abierto .nav__menu span:nth-child(3){transform:translateY(-7px) rotate
   body.menu-abierto .nav__links a{padding:15px 2px;border-bottom:1px solid var(--border);font-size:15px}
   body.menu-abierto .nav__links a:last-child{border-bottom:0}
 }
+
+/* Menú con Blog técnico: una sola línea por enlace y menos espacio en pantallas medianas */
+.nav__links a{white-space:nowrap}
+@media(max-width:1320px){.nav__links{gap:20px}}
+@media(max-width:1200px){.nav__links{gap:15px;font-size:12px;letter-spacing:.06em}.nav__in{gap:22px}}
