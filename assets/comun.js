@@ -22,6 +22,7 @@ const PAR_IDIOMA = [
   ['/frac-tank-500bls/', '/en/frac-tank/'], ['/low-boy-cargapesada/', '/en/lowboy-trailer/'],
   ['/remolque-plataforma/', '/en/flatbed-trailer/'], ['/cisterna-material-granel/', '/en/pneumatic-bulk-tanker/'],
   ['/quienes-somos/', '/en/about-us/'], ['/contacto/', '/en/contact/'],
+  ['/que-es-un-frac-tank/', '/en/what-is-a-frac-tank/'],
   ['/que-es-un-vacuum-petrolero/', '/en/what-is-a-vacuum-truck/'],
   ['/partes-componentes/', '/en/parts-and-components/']
 ];
