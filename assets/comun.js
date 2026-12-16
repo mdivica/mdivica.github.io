@@ -22,6 +22,7 @@ const PAR_IDIOMA = [
   ['/frac-tank-500bls/', '/en/frac-tank/'], ['/low-boy-cargapesada/', '/en/lowboy-trailer/'],
   ['/remolque-plataforma/', '/en/flatbed-trailer/'], ['/cisterna-material-granel/', '/en/pneumatic-bulk-tanker/'],
   ['/quienes-somos/', '/en/about-us/'], ['/contacto/', '/en/contact/'],
+  ['/blog-tecnico/', '/en/technical-blog/'],
   ['/que-es-un-frac-tank/', '/en/what-is-a-frac-tank/'],
   ['/que-es-un-vacuum-petrolero/', '/en/what-is-a-vacuum-truck/'],
   ['/partes-componentes/', '/en/parts-and-components/']
@@ -56,12 +57,14 @@ const PAGINAS = EN ? [
   ['/en/about-us/', 'About DIVICA'],
   ['/en/products/', 'Products'],
   ['/en/parts-and-components/', 'Parts'],
+  ['/en/technical-blog/', 'Technical Blog'],
   ['/en/contact/', 'Contact']
 ] : [
   ['/quienes-somos/', 'DIVICA'],
   ['/productos-divica/',  'Productos'],
   ['/partes-componentes/',   'Partes y componentes'],
   ['/catalogo/', 'Catálogo'],
+  ['/blog-tecnico/', 'Blog técnico'],
   ['/contacto/', 'Contacto']
 ];
 
