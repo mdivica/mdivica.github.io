@@ -36,10 +36,11 @@
 .hero__pausa:hover{background:rgba(17,31,52,.85)}#heroFondo{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:0;pointer-events:none;filter:blur(24px) brightness(.6) saturate(1.2)}.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,31,52,.88) 0%,rgba(17,31,52,.6) 42%,rgba(17,31,52,.2) 100%)}
 @media(max-width:860px){
   .hero__in{grid-template-columns:1fr;padding:0;gap:0;min-height:0}
-  .hero__vid{order:1;width:100%;height:auto;min-height:0;max-height:calc(100svh - 62px);border-radius:0;
+  .hero__vid{order:1;width:100%;height:auto;min-height:0;max-height:50svh;border-radius:0;
     box-shadow:none;margin:0 auto}
   .hero__txt{order:2;padding:var(--s4) 18px var(--s5)}
-  .hero__sub{font-size:16px}}
+  .hero__sub{font-size:16px}
+  .hero__vid img{object-position:50% 20%}.hero__txt{padding-top:var(--s3)}}
 
 /* Conoce el vacuum en campo */
 .dv-facts-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
@@ -79,7 +80,7 @@
 <header class="hero"><canvas id="heroFondo" aria-hidden="true"></canvas>
   <div class="hero__in">
     <div class="hero__txt">
-      <span class="et">Manufacturer — 21+ years in business</span>
+      <span class="et">Manufacturer — more than 20 years in business</span>
       <h1>Equipment for the <em>oilfield</em> and heavy haul</h1>
       <p class="hero__sub">Vacuum tank trailers, frac tanks, lowboys, tankers and flatbeds, designed and built in-house. Engineering, build quality and after-sales support that make the difference.</p>
       <div class="hero__acc">
@@ -107,7 +108,7 @@
 
 <div class="cifras">
   <div class="cifras__in">
-    <div class="cif"><b>21+</b><span>Years in business</span></div>
+    <div class="cif"><b>+20</b><span>Years in business</span></div>
     <div class="cif"><b>100%</b><span>In-house engineering</span></div>
     <div class="cif"><b>24/7</b><span>Technical support</span></div>
   </div>
@@ -192,7 +193,7 @@
       <a class="btn btn--sol" style="margin-top:var(--s3)" href="/en/contact/">Tell us what you need</a>
     </div>
     <div class="banda__i rev">
-      <img src="https://images.squarespace-cdn.com/content/v1/677fe2dd9524f212e1de1b20/2b0bf502-aba5-4091-bc6b-86531f366795/FLUSH+BY+TANK?format=1200w" alt="Flush-by tank built by DIVICA" loading="lazy">
+      <img src="/equipos/fotos/tanque-flush-by-divica.jpg" alt="Flush-by tank built by DIVICA" loading="lazy">
     </div>
   </div>
 </section>
@@ -223,7 +224,7 @@
     <div class="rev">
       <span class="et">Who we are</span>
       <h2>About us</h2>
-      <p><strong>Multiservicios DIVICA, C.A.</strong> designs, builds and supplies industrial equipment for <strong>heavy haul, environmental services and oil &amp; gas</strong>. With 21 years in business, we deliver custom solutions built to high safety and performance standards.</p>
+      <p><strong>Multiservicios DIVICA, C.A.</strong> designs, builds and supplies industrial equipment for <strong>heavy haul, environmental services and oil &amp; gas</strong>. With more than 20 years in business, we deliver custom solutions built to high safety and performance standards.</p>
       <p>Our goal is to be a <strong>long-term partner</strong> for our customers: innovative, reliable and focused on what they need.</p>
       <a class="btn btn--claro" style="margin-top:var(--s2)" href="/en/about-us/">Learn more</a>
     </div>
@@ -277,9 +278,11 @@ arrancar('/en/', true);
   const v=document.createElement('video');
   v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.setAttribute('autoplay','');
   v.preload= movil ? 'metadata' : 'auto';
-  v.poster='/equipos/nuevo/video/hero-vertical-1080-poster.jpg'; v.src='/equipos/nuevo/video/hero-vertical-1080.mp4';
+  v.poster='/equipos/nuevo/video/hero-vertical-1080-poster.jpg'; v.src='/equipos/nuevo/video/hero-vertical-'+(movil?'corto':'1080')+'.mp4';
+  /* teléfono: versión corta (20 s, 2,8 MB); si no está, usa la completa */
+  if(movil) v.addEventListener('error',()=>{ v.src='/equipos/nuevo/video/hero-vertical-1080.mp4'; v.play().catch(()=>{}); },{once:true});
   v.addEventListener('playing',()=>{v.classList.add('listo'); btn.hidden=false;},{once:true});
-  caja.insertBefore(v,btn); /* recorte que sigue al video: 0-3.9 s titulo arriba; despues, letreros abajo */ const ajustar=()=>{const p=v.currentTime<3.93?'50% 45.7%':'50% 71.2%'; if(v.style.objectPosition!==p) v.style.objectPosition=p;}; v.addEventListener('timeupdate',ajustar); v.addEventListener('seeked',ajustar); ajustar(); /* fondo: el mismo video desenfocado de lado a lado */ const fondo=document.getElementById('heroFondo'); if(fondo){ const cx=fondo.getContext('2d'); fondo.width=160; fondo.height=90; let ult=0; const pintar=(ts)=>{ if(v.readyState>=2 && ts-ult>66){ ult=ts; const vw=v.videoWidth,vh=v.videoHeight,s=Math.max(160/vw,90/vh),w=vw*s,hh=vh*s; cx.drawImage(v,(160-w)/2,(90-hh)/2,w,hh);} requestAnimationFrame(pintar); }; requestAnimationFrame(pintar); }
+  caja.insertBefore(v,btn); /* recorte que sigue al video: 0-3.9 s titulo arriba; despues, letreros abajo */ const ajustar=()=>{const p=v.currentTime<3.93?(movil?'50% 20%':'50% 45.7%'):(movil?'50% 80%':'50% 71.2%'); if(v.style.objectPosition!==p) v.style.objectPosition=p;}; v.addEventListener('timeupdate',ajustar); v.addEventListener('seeked',ajustar); ajustar(); /* fondo: el mismo video desenfocado de lado a lado */ const fondo=document.getElementById('heroFondo'); if(fondo){ const cx=fondo.getContext('2d'); fondo.width=160; fondo.height=90; let ult=0; const pintar=(ts)=>{ if(v.readyState>=2 && ts-ult>66){ ult=ts; const vw=v.videoWidth,vh=v.videoHeight,s=Math.max(160/vw,90/vh),w=vw*s,hh=vh*s; cx.drawImage(v,(160-w)/2,(90-hh)/2,w,hh);} requestAnimationFrame(pintar); }; requestAnimationFrame(pintar); }
   const arrancarVideo=()=>v.play().catch(()=>{ /* si el teléfono bloquea la reproducción automática (p. ej. modo ahorro de batería), se muestra ▶ */ btn.hidden=false; btn.textContent='▶'; btn.setAttribute('aria-label','Play video'); });
   /* iPhone/Android: intenta arrancar de una vez y otra vez al cargar la página; si el teléfono lo bloqueó, arranca con el primer toque o desplazamiento */
   arrancarVideo();
