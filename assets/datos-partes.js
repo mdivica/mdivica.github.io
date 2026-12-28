@@ -69,7 +69,7 @@ const PARTES = [
 
  {id:7,cat:'filtros',sku:'DVF-SEC-007',name:'Filtro Secundario',sub:'Segunda protección al tanque y conjunto de vacío',
   desc:'Filtro secundario de alta eficiencia. Filtra partículas finas y líquidos residuales que pasaron el primario.',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/e08db00b-2b68-4b4f-816d-05cf5e6ed10b/2FF75F75-EB97-48E3-A565-AA839F02C4AF.PNG?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-filtro-secundario.jpg',
   compat:['Bomba FAN 420','JUROP RV360','Sistemas de vacío industriales'],
   specs:[['Posición','Línea directa a bomba'],['Tipo','Ciclón con tope de goma y esfera en A/I'],['Material','Acero ASTM A-36']]},
 
@@ -105,7 +105,7 @@ const PARTES = [
 
  {id:13,cat:'filtros',sku:'DVF-AIR-013',name:'Filtro de Admisión / Aire',sub:'Protección a la bomba de vacío',
   desc:'Filtro de admisión de aire y aspiración de la bomba de vacío. Elemento filtrante de alta capacidad.',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/088878d1-6bb5-47b6-a599-36d68ea03fe0/E6D02D42-FBFE-4F2A-BFEA-71E14AE8BC2C.PNG?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-filtro-admision.jpg',
   compat:['Bomba FAN 420','JUROP RV360'],
   specs:[['Tipo','Cartucho reemplazable'],['Eficiencia','99,9% partículas >10 μ'],['Diámetro','3" estándar']]},
 
@@ -135,7 +135,7 @@ const PARTES = [
 
  {id:18,cat:'mangueras',sku:'DVH-SHC-018',name:'Manguera Succión y Descarga Hidrocarburos',sub:'Trabajo pesado en equipos vacuum',
   desc:'Manguera industrial para succión y descarga de hidrocarburos (crudo, combustible, derivados).',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/22d74a97-8524-4706-bc27-4db304c38d91/e2bdfbce-13af-45d6-b909-dcbe4f480a76.png?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-manguera-hidrocarburos.jpg',
   compat:['Tanque Vacuum MDV-DV','MDV-DV2','Frac Tanks'],
   specs:[['Aplicación','Succión y descarga de hidrocarburos'],['Diámetros','3", 4" y 6"'],['Refuerzo','Espiral de acero']]},
 
@@ -147,19 +147,19 @@ const PARTES = [
 
  {id:20,cat:'seguridad',sku:'DVS-LED-020',name:'Sistema de Luces Estróber LED',sub:'Señalización y seguridad vial',
   desc:'Sistema de luces estróber tipo LED para señalización de seguridad en vehículos de transporte de residuos industriales.',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/46309a71-a38a-435b-93c2-363b32183fd1/8E62F5FB-B144-4A7B-9D0F-A8AA71B53712.PNG?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-luz-estrober.jpg',
   compat:['Tanque Vacuum MDV-DV','MDV-DV2','Camiones vacuum'],
   specs:[['Tipo','Estróber LED'],['Color','Ámbar / azul / rojo (a pedir)'],['Voltaje','12V / 24V DC']]},
 
  {id:21,cat:'bocas',sku:'DVB-EMP-021',name:'Empacadura para Boca de Visita',sub:'Sellado hermético',
   desc:'Empacadura de sellado para boca de visita de tanques vacuum, cisternas y frac tanks. Neoprene resistente a hidrocarburos.',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/97dd6cce-8068-4f12-b3c1-8cb0c7fae9de/a62cc5dc-7ef9-4107-b082-2c2a5433bfd3.png?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-empacadura-boca-visita.jpg',
   compat:['Boca de Visita 21"','Boca de Visita 30"','Tanque Vacuum MDV-DV'],
   specs:[['Material','Neoprene'],['Diámetros','Según requerimiento'],['Espesor','1"']]},
 
  {id:22,cat:'bocas',sku:'DVB-HRJ-022',name:'Herrajes para Bocas de Visita',sub:'Kit completo de reemplazo',
   desc:'Set completo de herrajes para bocas de visita. Contiene punto de engrase para lubricación. Para cualquier modelo.',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/24809cc0-6000-4adf-b8fa-16d387b2ec49/31cba20f-4027-461f-8f8c-a0c88f700286.png?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-herrajes-boca-visita.jpg',
   compat:['Boca de Visita 21"','Boca de Visita 30"','Tanque Vacuum MDV-DV'],
   specs:[['Contenido','Kit completo de herraje']]},
 
@@ -201,7 +201,7 @@ const PARTES = [
 
  {id:32,cat:'altovacio',sku:'DVA-HVP-032',name:'Piezas — Alto Vacío Industrial',sub:'Guzzler · Supersucker · GapVax',
   desc:'Repuestos y partes para equipos de alto vacío industrial: Guzzler, Supersucker, GapVax, Vactor y Aquatech.',
-  img:'https://images.squarespace-cdn.com/content/677fe2dd9524f212e1de1b20/26915c66-0eb8-49ec-ba58-a280cd93bb04/20b20977-9551-4ac3-99c0-9b667f73d72a.png?content-type=image%2Fpng',
+  img:'/equipos/fotos/parte-alto-vacio.jpg',
   compat:['Guzzler Combination Units','Supersucker','GapVax'],
   specs:[['Marcas','Guzzler, Supersucker, GapVax'],['Tipo de piezas','Bomba, válvulas, filtros, mangueras, sellos'],['Fluido','Agua, lodos, hidrocarburos, secos']]},
 
