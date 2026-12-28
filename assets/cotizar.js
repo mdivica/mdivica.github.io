@@ -85,7 +85,7 @@
     '.ay__m button,.ay__m a{display:block;width:100%;text-align:left;padding:13px 16px;border:0;border-top:1px solid #E4E6EA;background:#fff;color:#1B2F4E;font:700 15px Barlow,system-ui,sans-serif;cursor:pointer}',
     '.ay__m button:hover,.ay__m a:hover{background:#FEF3EC;color:#B8511A}',
     '#chatbase-bubble-button,#chatbase-message-bubbles{display:none!important}',
-    '@media(max-width:600px){.cz__g{grid-template-columns:1fr}.cz__h{padding:16px 16px 14px}.cz form,.cz__fin{padding:16px}.ay{right:14px;bottom:14px}.ay__b{height:54px}}'
+    '@media(max-width:600px){.cz__g{grid-template-columns:1fr}.cz__h{padding:16px 16px 14px}.cz form,.cz__fin{padding:16px}.ay{right:14px;bottom:14px}.ay__b{height:54px}.ay:not(.ay-on){opacity:0;visibility:hidden}}'
   ].join('');
   document.head.appendChild(st);
 
@@ -198,4 +198,7 @@
   addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden){ poner(false); b.focus(); } });
   const caja = mk('div', {className:'ay'}, menu, b);
   document.body.appendChild(caja);
+  /* En el teléfono aparece al bajar un poco, igual que WhatsApp */
+  const ver = () => caja.classList.toggle('ay-on', scrollY > 240 || chat || !menu.hidden || document.documentElement.scrollHeight < innerHeight + 300);
+  ver(); addEventListener('scroll', ver, {passive:true});
 })();
