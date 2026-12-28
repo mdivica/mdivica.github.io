@@ -193,6 +193,10 @@
       else if(n > 60){ clearInterval(t); chat = false; b.textContent = X.ay; } }, 250);
   }
   menu.append(mk('strong', {}, X.h), op(X.m1, () => abrir(window.FICHA_ID)), op(X.m2, () => abrir(13)), enl(X.m3, X.s3), enl(X.m4, X.s4), op(X.m5, preguntar));
+  /* Si cierran el chat con su propia X, el botón vuelve a decir Ayuda */
+  let visto = false; setInterval(() => { if(!chat){ visto = false; return; }
+    const v = document.getElementById('chatbase-bubble-window'); const ab = !!v && getComputedStyle(v).display !== 'none';
+    if(ab) visto = true; else if(visto){ chat = false; visto = false; b.textContent = X.ay; } }, 600);
   b.onclick = () => chat ? cerrarChat() : poner(menu.hidden);
   document.addEventListener('click', e => { if(!menu.hidden && !caja.contains(e.target)) poner(false); });
   addEventListener('keydown', e => { if(e.key === 'Escape' && !menu.hidden){ poner(false); b.focus(); } });
