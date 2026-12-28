@@ -12,10 +12,10 @@ const CATS_P_EN = {
 };
 
 const PARTES_EN = {
- 1:['Battioni Pagani FAN','Vacuum pump','FAN 420 / FAN 530 vacuum pump. A good fit for 160 and 230 bbl vacuum tank trailers.',
+ 1:['Battioni Pagani FAN','Vacuum pump','FAN 420 / FAN 530 vacuum pump. A good fit for 160 and 220 bbl vacuum tank trailers.',
     ['Vacuum Tank Trailer MDV-DV','Vacuum Tank Trailer MDV-DV2'],[['Model','FAN 420'],['Type','Vacuum pump'],['Airflow','420 CFM']]],
- 2:['JUROP RV360','Vacuum pump','JUROP RV360 vacuum pump, made in Italy. A good fit for 160 and 230 bbl vacuum tank trailers.',
-    ['160 bbl vacuum trailer','230 bbl vacuum trailer'],[['Brand','JUROP'],['Model','RV360'],['Type','Vacuum pump']]],
+ 2:['JUROP RV360','Vacuum pump','JUROP RV360 vacuum pump, made in Italy. A good fit for 160 and 220 bbl vacuum tank trailers.',
+    ['160 bbl vacuum trailer','220 bbl vacuum trailer'],[['Brand','JUROP'],['Model','RV360'],['Type','Vacuum pump']]],
  35:['JUROP LC420','Vacuum pump','Italian JUROP LC 420 vacuum pump. Built for vacuum units, with high airflow and low maintenance thanks to its sliding-vane design.',
     ['Vacuum trailer'],[['Brand','JUROP'],['Model','LC420'],['Type','Rotary vane pump'],['Airflow','425 CFM'],['Max. vacuum','−0.85 bar / −25 inHg']]],
  3:['Diesel engine','ISUZU, DEUTZ, VM MOTORI','Diesel engine that drives the vacuum pump independently, by direct coupling, belts or clutch.',
