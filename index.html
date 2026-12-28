@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIVICA: Fabricamos Soluciones | Tanque Vacuum, Frac Tank y más para Oil &amp; Gas</title>
+<title>DIVICA | Tanques Vacuum, Frac Tanks y Low Boys en Venezuela</title>
 <meta name="description" content="DIVICA diseña y fabrica en Venezuela tanques vacuum, frac tanks, low boys, plataformas y cisternas para Oil &amp; Gas y carga pesada. Más de 20 años. Cotiza por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,10 +38,11 @@
 .hero__pausa:hover{background:rgba(17,31,52,.85)}#heroFondo{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:0;pointer-events:none;filter:blur(24px) brightness(.6) saturate(1.2)}.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,31,52,.88) 0%,rgba(17,31,52,.6) 42%,rgba(17,31,52,.2) 100%)}
 @media(max-width:860px){
   .hero__in{grid-template-columns:1fr;padding:0;gap:0;min-height:0}
-  .hero__vid{order:1;width:100%;height:auto;min-height:0;max-height:calc(100svh - 62px);border-radius:0;
+  .hero__vid{order:1;width:100%;height:auto;min-height:0;max-height:50svh;border-radius:0;
     box-shadow:none;margin:0 auto}
   .hero__txt{order:2;padding:var(--s4) 18px var(--s5)}
-  .hero__sub{font-size:16px}}
+  .hero__sub{font-size:16px}
+  .hero__vid img{object-position:50% 20%}.hero__txt{padding-top:var(--s3)}}
 
 /* Conoce el vacuum en campo */
 .dv-facts-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
@@ -58,7 +59,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DIVICA">
 <meta property="og:locale" content="es_VE">
-<meta property="og:title" content="DIVICA: Fabricamos Soluciones | Tanque Vacuum, Frac Tank y más para Oil &amp; Gas">
+<meta property="og:title" content="DIVICA | Tanques Vacuum, Frac Tanks y Low Boys en Venezuela">
 <meta property="og:description" content="DIVICA diseña y fabrica en Venezuela tanques vacuum, frac tanks, low boys, plataformas y cisternas para Oil &amp; Gas y carga pesada. Más de 20 años. Cotiza por WhatsApp.">
 <meta property="og:url" content="https://www.mdivica.com/">
 <meta property="og:image" content="https://www.mdivica.com/equipos/fotos/vacuum-flota-aerea-4.jpg">
@@ -78,7 +79,7 @@
 <header class="hero"><canvas id="heroFondo" aria-hidden="true"></canvas>
   <div class="hero__in">
     <div class="hero__txt">
-      <span class="et">Fabricante venezolano — 21+ años de experiencia</span>
+      <span class="et">Fabricante venezolano — más de 20 años de experiencia</span>
       <h1>Equipos para la industria <em>petrolera</em> y transporte de carga</h1>
       <p class="hero__sub">Tanques vacuum, frac tanks, low boys, cisternas y plataformas diseñados y fabricados en Venezuela. Ingeniería, calidad y soporte postventa que hacen la diferencia.</p>
       <div class="hero__acc">
@@ -106,7 +107,7 @@
 
 <div class="cifras">
   <div class="cifras__in">
-    <div class="cif"><b>21+</b><span>Años de experiencia</span></div>
+    <div class="cif"><b>+20</b><span>Años de experiencia</span></div>
     <div class="cif"><b>100%</b><span>Ingeniería venezolana</span></div>
     <div class="cif"><b>24/7</b><span>Soporte técnico</span></div>
   </div>
@@ -191,7 +192,7 @@
       <a class="btn btn--sol" style="margin-top:var(--s3)" href="/contacto/">Conversemos tu requerimiento</a>
     </div>
     <div class="banda__i rev">
-      <img src="https://images.squarespace-cdn.com/content/v1/677fe2dd9524f212e1de1b20/2b0bf502-aba5-4091-bc6b-86531f366795/FLUSH+BY+TANK?format=1200w" alt="Tanque flush-by fabricado por DIVICA" loading="lazy">
+      <img src="/equipos/fotos/tanque-flush-by-divica.jpg" alt="Tanque flush-by fabricado por DIVICA" loading="lazy">
     </div>
   </div>
 </section>
@@ -222,7 +223,7 @@
     <div class="rev">
       <span class="et">Quiénes somos</span>
       <h2>Sobre nosotros</h2>
-      <p>En <strong>Multiservicios Divica, C.A.</strong> nos especializamos en el diseño, fabricación y suministro de equipos industriales de alta calidad para el <strong>transporte de carga pesada, gestión ambiental e industria petrolera</strong>. Con 21 años de experiencia, brindamos soluciones personalizadas que cumplen con los más altos estándares de seguridad y rendimiento.</p>
+      <p>En <strong>Multiservicios Divica, C.A.</strong> nos especializamos en el diseño, fabricación y suministro de equipos industriales de alta calidad para el <strong>transporte de carga pesada, gestión ambiental e industria petrolera</strong>. Con más de 20 años de experiencia, brindamos soluciones personalizadas que cumplen con los más altos estándares de seguridad y rendimiento.</p>
       <p>Nuestra misión es ser <strong>aliados estratégicos</strong> para nuestros clientes, aportando innovación, confiabilidad y un enfoque centrado en sus necesidades.</p>
       <a class="btn btn--claro" style="margin-top:var(--s2)" href="/quienes-somos/">Conocer más</a>
     </div>
@@ -275,9 +276,11 @@ arrancar('/', true);
   const v=document.createElement('video');
   v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.setAttribute('autoplay','');
   v.preload= movil ? 'metadata' : 'auto';
-  v.poster='/equipos/nuevo/video/hero-vertical-1080-poster.jpg'; v.src='/equipos/nuevo/video/hero-vertical-1080.mp4';
+  v.poster='/equipos/nuevo/video/hero-vertical-1080-poster.jpg'; v.src='/equipos/nuevo/video/hero-vertical-'+(movil?'corto':'1080')+'.mp4';
+  /* teléfono: versión corta (20 s, 2,8 MB); si no está, usa la completa */
+  if(movil) v.addEventListener('error',()=>{ v.src='/equipos/nuevo/video/hero-vertical-1080.mp4'; v.play().catch(()=>{}); },{once:true});
   v.addEventListener('playing',()=>{v.classList.add('listo'); btn.hidden=false;},{once:true});
-  caja.insertBefore(v,btn); /* recorte que sigue al video: 0-3.9 s titulo arriba; despues, letreros abajo */ const ajustar=()=>{const p=v.currentTime<3.93?'50% 45.7%':'50% 71.2%'; if(v.style.objectPosition!==p) v.style.objectPosition=p;}; v.addEventListener('timeupdate',ajustar); v.addEventListener('seeked',ajustar); ajustar(); /* fondo: el mismo video desenfocado de lado a lado */ const fondo=document.getElementById('heroFondo'); if(fondo){ const cx=fondo.getContext('2d'); fondo.width=160; fondo.height=90; let ult=0; const pintar=(ts)=>{ if(v.readyState>=2 && ts-ult>66){ ult=ts; const vw=v.videoWidth,vh=v.videoHeight,s=Math.max(160/vw,90/vh),w=vw*s,hh=vh*s; cx.drawImage(v,(160-w)/2,(90-hh)/2,w,hh);} requestAnimationFrame(pintar); }; requestAnimationFrame(pintar); }
+  caja.insertBefore(v,btn); /* recorte que sigue al video: 0-3.9 s titulo arriba; despues, letreros abajo */ const ajustar=()=>{const p=v.currentTime<3.93?(movil?'50% 20%':'50% 45.7%'):(movil?'50% 80%':'50% 71.2%'); if(v.style.objectPosition!==p) v.style.objectPosition=p;}; v.addEventListener('timeupdate',ajustar); v.addEventListener('seeked',ajustar); ajustar(); /* fondo: el mismo video desenfocado de lado a lado */ const fondo=document.getElementById('heroFondo'); if(fondo){ const cx=fondo.getContext('2d'); fondo.width=160; fondo.height=90; let ult=0; const pintar=(ts)=>{ if(v.readyState>=2 && ts-ult>66){ ult=ts; const vw=v.videoWidth,vh=v.videoHeight,s=Math.max(160/vw,90/vh),w=vw*s,hh=vh*s; cx.drawImage(v,(160-w)/2,(90-hh)/2,w,hh);} requestAnimationFrame(pintar); }; requestAnimationFrame(pintar); }
   const arrancarVideo=()=>v.play().catch(()=>{ /* si el teléfono bloquea la reproducción automática (p. ej. modo ahorro de batería), se muestra ▶ */ btn.hidden=false; btn.textContent='▶'; btn.setAttribute('aria-label','Reproducir video'); });
   /* iPhone/Android: intenta arrancar de una vez y otra vez al cargar la página; si el teléfono lo bloqueó, arranca con el primer toque o desplazamiento */
   arrancarVideo();
