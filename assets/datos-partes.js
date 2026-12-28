@@ -26,15 +26,15 @@ const CATS_P = [
 
 const PARTES = [
  {id:1,cat:'bombas',sku:'DVB-FAN420-001',name:'Battioni Pagani FAN',sub:'Bomba de vacío',
-  desc:'Bomba de vacío modelo FAN 420 / FAN 530. Ideal para tanques vacuum de 160 bls y 230 bls.',
+  desc:'Bomba de vacío modelo FAN 420 / FAN 530. Ideal para tanques vacuum de 160 bls y 220 bls.',
   img:'https://cdn11.bigcommerce.com/s-rsvmdxl/images/stencil/640w/products/75190/118711/FAN420CWNF__29601.1720444854.jpg?c=2',
   compat:['Tanque Vacuum MDV-DV','Tanque Vacuum MDV-DV2'],
   specs:[['Modelo','FAN 420'],['Tipo','Bomba de vacío'],['Capacidad','420 CFM']]},
 
  {id:2,cat:'bombas',sku:'DVB-JRP360-002',name:'JUROP RV360',sub:'Bomba de vacío',
-  desc:'Bomba de vacío JUROP RV360. Made in Italy. Ideal para tanques vacuum con capacidad de 160 bls y 230 bls.',
+  desc:'Bomba de vacío JUROP RV360. Made in Italy. Ideal para tanques vacuum con capacidad de 160 bls y 220 bls.',
   img:'https://store.pikrite.com/cdn/shop/files/Pik-Rite-RV360-Image1_7dd1893b-1db1-4d7c-a032-7dcc13303a87_1200x.jpg?v=1715822116',
-  compat:['Tanque vacuum 160 bls','Tanque vacuum 230 bls'],
+  compat:['Tanque vacuum 160 bls','Tanque vacuum 220 bls'],
   specs:[['Marca','JUROP'],['Modelo','RV360'],['Tipo','Bomba de vacío']]},
 
  {id:35,cat:'bombas',sku:'DVB-JRP420-003',name:'JUROP LC420',sub:'Bomba de vacío',
