@@ -17,8 +17,8 @@ const CATS_EN = {
 const EQUIPOS_EN = {
   1: ['Vacuum Tank Trailer MDV-DV',
       'The go-to unit for loading, hauling and unloading liquids, sludge and industrial waste. A 4-cylinder diesel engine drives a heavy-duty vacuum pump on its own skid, so the trailer works independently of the tractor.',
-      [['Capacity','160 bbl (6,720 US gal) · 230 bbl available'],['Vacuum pump','425 CFM'],['Vacuum relief valve','Set at −18 inHg'],['Pressure relief valve','Set at 15 psi'],['Engine','4-cylinder diesel — 90 HP'],['Running gear','Tandem axle'],['Material','ASTM A-36 steel']]],
-  2: ['High-Vacuum Trailer VAC-FLOW MD',
+      [['Capacity','160 bbl (6,720 US gal) · 220 bbl available'],['Vacuum pump','425 CFM'],['Vacuum relief valve','Set at −18 inHg'],['Pressure relief valve','Set at 15 psi'],['Engine','4-cylinder diesel — 90 HP'],['Running gear','Tandem axle'],['Material','ASTM A-36 steel']]],
+  2: ['High-Vacuum Trailer HYDRAVAC-MD',
       'High-vacuum trailer driven by a tri-lobe helical blower with its own diesel engine. Loads liquids, sludge and heavy solids in demanding jobs.',
       [['Capacity','100 bbl (4,200 US gal)'],['Blower','Tri-lobe helical'],['Airflow','≈ 5,000 CFM free air / 4,800 CFM @ 27 inHg'],['Engine','Dedicated diesel']]],
   3: ['Truck-Mounted Vacuum 60–80 BBL',
