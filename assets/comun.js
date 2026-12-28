@@ -4,7 +4,7 @@
    páginas, para que no haya que repetirlos ni se desincronicen.
 ══════════════════════════════════════════════════════════════ */
 
-const SS = 'https://images.squarespace-cdn.com/content/v1/677fe2dd9524f212e1de1b20/';
+const FOTOS_URL = '/equipos/fotos/';
 const WA = 'https://wa.me/584144614433';
 
 const LOGO = '/equipos/nuevo/logo-divica.png';
@@ -95,14 +95,8 @@ function montarCabecera(activa){
 
 /* ── Marcas y pie ── */
 const MARCAS = [
-  '015a283a-02b6-40f2-a971-7cc26851a099/jurop+logo.png',
-  'f0ce9243-a452-4d3d-b31e-045784de8a38/BATTIONI.png',
-  '9b79359f-cfb7-4794-933b-e8fb29e5d150/moro+kaiser+logo.png',
-  '1e8637e6-1ad7-45ef-9c90-2dc658e65521/Deutz_Logo.svg.png',
-  'fe4d9a13-3c9f-4844-9da9-22b0e449b866/vm-motori-logo-png_seeklogo-150247.png',
-  '9fb91462-b464-4663-a57c-d5a67bb53851/ISUZU.png',
-  'ed695936-f78d-45fa-acf5-b1552610b2ad/betico-logo-2010.png',
-  'eb70e8be-b6ab-48da-baa4-2c9e47953e4a/A6CB8F67-C94B-4CF2-A3B2-20E00DE4D153.PNG'
+  'marca-jurop.webp', 'marca-battioni.webp', 'marca-moro-kaiser.webp', 'marca-deutz.webp',
+  'marca-vm-motori.webp', 'marca-isuzu.webp', 'marca-betico.webp', 'marca-componentes.webp'
 ];
 
 function montarPie(conMarcas){
@@ -110,7 +104,7 @@ function montarPie(conMarcas){
     ? '<section class="mrc"><span class="t">'+T.marcas+'</span>' +
       '<div class="pista">' +
       MARCAS.concat(MARCAS).map(m =>
-        '<img src="'+SS+m+'?format=300w" alt="" loading="lazy">').join('') +
+        '<img src="'+FOTOS_URL+m+'" alt="" loading="lazy">').join('') +
       '</div></section>'
     : '';
 
@@ -187,10 +181,13 @@ function servicios(){
     window.chatbase = (...a) => { if(!window.chatbase.q){ window.chatbase.q = []; } window.chatbase.q.push(a); };
     window.chatbase = new Proxy(window.chatbase, { get(t, p){ if(p === 'q'){ return t.q; } return (...a) => t(p, ...a); } });
   }
-  const cargarChat = () => { const s = document.createElement('script');
+  /* El chat se carga solo cuando el visitante elige "Preguntar al asistente" en el menú de ayuda (cotizar.js) */
+  window.cargarChat = () => { if(document.getElementById('LIwYYQyu-GcBORGT-iCW-')) return; const s = document.createElement('script');
     s.src = 'https://www.chatbase.co/embed.min.js'; s.id = 'LIwYYQyu-GcBORGT-iCW-'; s.domain = 'www.chatbase.co';
     document.body.appendChild(s); };
-  (document.readyState === 'complete') ? cargarChat() : addEventListener('load', cargarChat);
+  const c = document.createElement('script'); c.src = '/assets/cotizar.js';
+  c.onerror = () => window.cargarChat();   /* si el menú no carga, queda el chat de siempre */
+  document.body.appendChild(c);
 }
 
 /* ── Botón flotante de WhatsApp (abajo a la izquierda; el chat va a la derecha) ──
@@ -215,13 +212,15 @@ function botonWhatsApp(){
   a.setAttribute('aria-label', T.waAria);
   a.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span>'+T.wa+'</span>';
   document.body.appendChild(a);
+  /* En el teléfono aparece al bajar un poco, para no tapar el título */
+  const verWa = () => a.classList.toggle('wa-on', scrollY > 240); verWa(); addEventListener('scroll', verWa, {passive:true});
   const st = document.createElement('style');
   st.textContent = '.wa-flot{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:10px;height:56px;padding:0 13px;border-radius:30px;background:#25D366;color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s,box-shadow .2s}' +
     '.wa-flot:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.28)}' +
     '.wa-flot span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s}' +
     '.wa-flot:hover span{max-width:220px;padding-right:6px}' +
     '@media(min-width:1041px){.wa-flot span{max-width:220px;padding-right:6px}}' +
-    '@media(max-width:600px){.wa-flot{left:14px;bottom:14px;height:54px;padding:0 12px}}' +
+    '@media(max-width:600px){.wa-flot{left:14px;bottom:14px;height:54px;padding:0 12px}.wa-flot:not(.wa-on){opacity:0;visibility:hidden}}' +
     '.idiomas{display:flex;gap:4px;margin:0 12px 0 auto;padding:3px;border:1px solid #D9DDE3;border-radius:10px;background:#fff}' +
     '.idiomas a{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:7px;font-weight:800;font-size:13px;letter-spacing:.05em;color:#5B6573;text-decoration:none;line-height:1;white-space:nowrap}' +
     '.idiomas a.on{background:var(--navy,#1b2b44);color:#fff}' +
