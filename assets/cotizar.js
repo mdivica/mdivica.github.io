@@ -13,8 +13,8 @@
   /* [pregunta, opción, opción…]  Sin opciones = campo para escribir */
   const NS = 'No estoy seguro', NE = 'Not sure';
   const PREG_ES = [
-    [1,'Tanque Vacuum',[['Capacidad','160 barriles','230 barriles',NS],['Uso principal','Petróleo','Saneamiento','Gestión ambiental','Otro']]],
-    [2,'Alto Vacío VAC-FLOW',[['Material a succionar','Lodos','Sólidos o material seco','Recuperación de crudo','Otro']]],
+    [1,'Tanque Vacuum',[['Capacidad','160 barriles','220 barriles',NS],['Uso principal','Petróleo','Saneamiento','Gestión ambiental','Otro']]],
+    [2,'Alto Vacío HYDRAVAC-MD',[['Material a succionar','Lodos','Sólidos o material seco','Recuperación de crudo','Otro']]],
     [3,'Vacuum sobre camión',[['Capacidad','60 barriles','80 barriles',NS],['¿Ya tienes el camión?','Sí','No']]],
     [4,'Frac Tank 500 barriles',[['Fluido a almacenar','Agua','Combustible','Fluidos de producción','Otro']]],
     [5,'Tanque estacionario',[['Capacidad que necesitas'],['Fluido a almacenar']]],
@@ -28,8 +28,8 @@
     [13,'Partes y repuestos',[['¿Qué pieza necesitas?'],['Equipo o modelo']]]
   ];
   const PREG_EN = [
-    [1,'Vacuum Tank Trailer',[['Capacity','160 barrels','230 barrels',NE],['Main use','Oilfield','Sanitation','Environmental','Other']]],
-    [2,'High-Vacuum VAC-FLOW',[['Material to load','Sludge','Solids or dry material','Crude recovery','Other']]],
+    [1,'Vacuum Tank Trailer',[['Capacity','160 barrels','220 barrels',NE],['Main use','Oilfield','Sanitation','Environmental','Other']]],
+    [2,'High-Vacuum HYDRAVAC-MD',[['Material to load','Sludge','Solids or dry material','Crude recovery','Other']]],
     [3,'Truck-mounted vacuum',[['Capacity','60 barrels','80 barrels',NE],['Do you have the truck?','Yes','No']]],
     [4,'500-barrel Frac Tank',[['Fluid to store','Water','Fuel','Production fluids','Other']]],
     [5,'Stationary tank',[['Capacity you need'],['Fluid to store']]],
