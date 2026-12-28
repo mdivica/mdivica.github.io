@@ -7,7 +7,7 @@
 
 const CATS_EN = {
   vacuum:   ['Vacuum Tanks', 'Vacuum trailers and truck-mounted units to load, haul and unload liquids, sludge and industrial waste. DIVICA\'s flagship line.'],
-  almacen:  ['Frac Tanks & Storage', 'Mobile tanks on running gear and stationary tanks for on-site storage of fluids, fuel, acids and industrial water.'],
+  almacen:  ['Frac Tanks & Storage', 'Mobile tanks on running gear and stationary tanks for on-site storage of fluids, fuel and industrial water.'],
   carga:    ['Heavy Haul', 'Lowboys, flatbeds and dump trailers to move heavy equipment, containers and materials for construction, mining and oilfield work.'],
   cisterna: ['Tankers', 'Pneumatic dry-bulk tankers and fuel tankers, built to safety standards for each product.'],
   ambiental:['Environmental & Sewer', 'Combination vacuum + high-pressure water units for sewer cleaning and environmental services.'],
@@ -17,7 +17,7 @@ const CATS_EN = {
 const EQUIPOS_EN = {
   1: ['Vacuum Tank Trailer MDV-DV',
       'The go-to unit for loading, hauling and unloading liquids, sludge and industrial waste. A 4-cylinder diesel engine drives a heavy-duty vacuum pump on its own skid, so the trailer works independently of the tractor.',
-      [['Capacity','160 bbl (6,720 US gal) · 230 bbl available'],['Vacuum pump','425 CFM'],['Vacuum relief valve','Set at −18 inHg'],['Pressure relief valve','Set at 15 psi'],['Engine','4-cylinder diesel — 90 HP'],['Running gear','Tandem axle, R20 leaf springs'],['Material','ASTM A-36 steel'],['Tare weight','8,800 kg (19,400 lb)'],['Dimensions','36.1 × 7.9 × 11.5 ft (11 × 2.40 × 3.50 m)']]],
+      [['Capacity','160 bbl (6,720 US gal) · 230 bbl available'],['Vacuum pump','425 CFM'],['Vacuum relief valve','Set at −18 inHg'],['Pressure relief valve','Set at 15 psi'],['Engine','4-cylinder diesel — 90 HP'],['Running gear','Tandem axle'],['Material','ASTM A-36 steel']]],
   2: ['High-Vacuum Trailer VAC-FLOW MD',
       'High-vacuum trailer driven by a tri-lobe helical blower with its own diesel engine. Loads liquids, sludge and heavy solids in demanding jobs.',
       [['Capacity','100 bbl (4,200 US gal)'],['Blower','Tri-lobe helical'],['Airflow','≈ 5,000 CFM free air / 4,800 CFM @ 27 inHg'],['Engine','Dedicated diesel']]],
@@ -26,7 +26,7 @@ const EQUIPOS_EN = {
       [['Capacity','60 – 80 bbl (2,520 – 3,360 US gal)'],['Mounting','Truck chassis'],['Vacuum pump','Included, with its own engine']]],
   4: ['Frac Tank MDFT-DFT',
       'Mobile 500-barrel storage tank on running gear for Venezuela\'s oilfield: produced water, industrial water, fuel and production fluids on location.',
-      [['Capacity','500 bbl (21,000 US gal / 79,494 L)'],['Material','ASTM A-36 steel · 6 mm V-floor, 5 mm walls, 4 mm roof'],['Discharge','6\" front manifold with three 4\" lines'],['Fill & drain','Two 4\" front fill ports · 4\" rear drain'],['Manways','Two 21\" (side and top)'],['Running gear','Single axle · 295/80 R22.5 · moved empty']]],
+      [['Capacity','500 bbl (21,000 US gal / 79,494 L)'],['Material','ASTM A-36 steel, V-floor'],['Discharge','6\" front manifold with three 4\" lines'],['Fill & drain','Two 4\" front fill ports · 4\" rear drain'],['Manways','Two 21\" (side and top)'],['Running gear','Single axle · moved empty']]],
   5: ['Stationary Fluid Storage Tank',
       'Temporary or permanent storage for water, chemicals and industrial fluids at plants, construction sites and production fields.',
       [['Capacity','Built to order'],['Material','ASTM A-36 carbon steel'],['Coating','Corrosion protection matched to the fluid']]],
@@ -50,7 +50,7 @@ const EQUIPOS_EN = {
       [['Vacuum system','High-flow rotary lobe blower'],['Jetting system','High-pressure water pump with hose reel'],['Dual mode','4-way valve: vacuum ↔ pressure']]],
   12:['Custom Builds for Oil & Gas',
       'Turnkey units for oil & gas built for tough conditions: flush-by tanks, separator trailers, mixers and crude heating.',
-      [['Scope','Engineering, fabrication and commissioning'],['Codes','ASME Sec. VIII Div. 1 · ASTM A-36 · ASME relief valves'],['Refinery package','AR400/AR450 liners · flame arrestors · grounding']]]
+      [['Scope','Engineering, fabrication and commissioning'],['Codes','ASME Sec. VIII Div. 1 · ASTM A-36 · ASME relief valves'],['Refinery package','Wear liners · flame arrestors · grounding']]]
 };
 
 /* English pages that exist today; the rest link to the Spanish page. */
