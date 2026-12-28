@@ -96,7 +96,7 @@
   let num = 0;
   const campo = (texto, control, ancho) => { control.id = 'cz' + (++num);
     return mk('div', ancho ? {className:'an'} : {}, mk('label', {htmlFor: control.id}, texto), control); };
-  const lista = ops => { const s = mk('select'); ops.forEach(o => s.add(new Option(o, o))); return s; };
+  const lista = (ops, vacia) => { const s = mk('select'); if(vacia) s.add(new Option(en ? 'Choose…' : 'Elige…', '')); ops.forEach(o => s.add(new Option(o, o))); return s; };
 
   let dlg = null;
   function abrir(id){
@@ -116,7 +116,7 @@
     let resp = [];
     const pintar = () => { det.replaceChildren(); resp = [];
       PREG.find(p => p[0] === Number(eq.value))[2].forEach(q => {
-        const c = q.length > 1 ? lista(q.slice(1)) : mk('input', {type:'text', maxLength:140});
+        const c = q.length > 1 ? lista(q.slice(1), true) : mk('input', {type:'text', maxLength:140});
         resp.push([q[0], c]); det.append(campo(q[0], c)); });
       det.append(campo(X.cant, cant)); };
     eq.onchange = pintar; pintar();
