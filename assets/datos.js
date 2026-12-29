@@ -30,7 +30,7 @@ const EQUIPOS = [
   img:'/equipos/fotos/alto-vacio-vacflow-portada.jpg',
   specs:[['Capacidad','100 bbl (≈ 15.900 L)'],
          ['Blower','Tri-lobular helicoidal'],
-         ['Caudal','≈ 5.000 CFM libre / 4.800 CFM @ 27 inHg'],
+         ['Caudal','3.500 a 5.000 CFM'],
          ['Motor','Diésel independiente']]},
 
  {id:3, cat:'vacuum', sku:'DVE-VSC-080', name:'Vacuum sobre Camión 60–80 BLS',
